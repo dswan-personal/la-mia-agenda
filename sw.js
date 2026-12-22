@@ -1,7 +1,7 @@
 // Salva l'app sul dispositivo, così si apre anche senza rete.
 // A ogni modifica dei file dell'app va aumentato questo numero: è così che
 // il telefono si accorge della versione nuova.
-const VERSIONE = 4;
+const VERSIONE = 5;
 
 const PREFISSO = 'mia-agenda-app-';
 const CACHE = PREFISSO + VERSIONE;
