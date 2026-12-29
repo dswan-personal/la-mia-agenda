@@ -319,7 +319,7 @@ V.cal.main=()=>{if(cv==='tu')return tuMain();if(cv==='sc')return scMain()+bdSec(
 //  s nome corto per la barra; info() la riga sotto il nome in Altro; k il modulo che apre il tasto +, oppure piu() se il + fa altro;
 //  agg il nome nell'elenco «Cosa vuoi aggiungere?». Senza k né piu il + apre quell'elenco.
 // La barra tiene tre pagine, le altre finiscono da sole in Altro. La scelta sta fuori dal backup, come il saldo nascosto.
-const NK='mia-agenda-barra',ORD=['cal','fin','pal','gio','bat','film'];let nb=[];try{const x=JSON.parse(localStorage.getItem(NK));if(Array.isArray(x))nb=x}catch{}
+const NK='mia-agenda-barra',ORD=['cal','fin','pal','die','gio','bat','film'];let nb=[];try{const x=JSON.parse(localStorage.getItem(NK));if(Array.isArray(x))nb=x}catch{}
 V.alt={n:'Altro',ic:'<path d="M4.5 4.500h6v6h-6zM13.500 4.500h6v6h-6zM4.500 13.500h6v6h-6zM13.500 13.500h6v6h-6z"/>',head(){return''},
  main(){return`<section class="vo">${pagK().filter(k=>!inBar().includes(k)).map(k=>`<button class="led" data-a="tab" data-v="${k}">${ic(V[k].ic)}<span class="g"><strong>${esc(V[k].n)}</strong><span class="dim">${esc(V[k].info?.()||'')}</span></span>${go}</button>`).join('')}</section><section><button class="led" style="border:0" data-a="barra"><span>Scegli cosa tenere nella barra</span>${go}</button></section>`}};
 const pagK=()=>{const K=Object.keys(V).filter(k=>k!=='alt');return[...ORD.filter(k=>V[k]),...K.filter(k=>!ORD.includes(k))]};
