@@ -84,6 +84,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div id="pop" role="alert" hidden></div>
 <div id="toast" class="row sp" role="status" hidden><span id="tmsg"></span><button data-a="undo" id="tundo">Annulla</button></div>
 <dialog id="dlg" aria-labelledby="dt"><div class="row sp"><h2 id="dt"></h2><button data-a="close" class="lnk">Chiudi</button></div><div id="ask" role="alert" hidden><p>Vuoi buttare quello che hai scritto?</p><div class="row"><button data-a="askno" class="ok g">Continua</button><button data-a="askok" class="del">Butta via</button></div></div><form id="form" novalidate></form></dialog>
+<script src="giochi.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),KEY='mia-agenda-v1';
@@ -181,6 +182,8 @@ film:{n:'Film',s:'Film',k:'film',ic:'<path d="M3.500 5h17v14h-17zM8 5v14M16 5v14
  head(){return`<input id="q" type="search" placeholder="Cerca titolo o trama" aria-label="Cerca titolo o trama" value="${esc(q)}"><div class="tabs">${[['','Visti'],['1','Da vedere']].map(([k,n])=>btn('ftab',n,'',`data-v="${k}" aria-pressed="${ftab===k}"`)).join('')}</div>`},main(){return(ftab&&S.film.some(f=>f.todo)?`<div class="acts">${btn('rfilm','Scegline uno per stasera','lnk')}</div>`:'')+'<div id="list"></div>'},
  list(){if(ftab){const L=S.film.filter(f=>f.todo&&hit(f.title+' '+f.desc)).sort((a,b)=>a.title.localeCompare(b.title,'it'));return L.length?`<section>${hd('Da vedere',`<span class="dim">${L.length} film</span>`)}${L.map(f=>`<button class="fm" data-a="edit" data-k="film" data-v="${esc(f.id)}"><strong>${esc(f.title)}</strong>${f.year?`<span class="dim" style="display:block">${esc(f.year)}</span>`:''}<p>${esc(f.desc)}</p></button>`).join('')}</section>`:`<p class="empty">${q?'Nessun film.':'Quando ti consigliano un film, segnalo qui con il tasto +. Poi l’app può sceglierne uno a caso per la serata.'}</p>`}const G={};S.film.filter(f=>!f.todo&&hit(f.title+' '+f.desc)).sort((a,b)=>(b.seen||'').localeCompare(a.seen||'')||a.title.localeCompare(b.title,'it')).forEach(f=>(G[f.seen?'Visti nel '+f.seen.slice(0,4):'Senza data']??=[]).push(f));
  return Object.entries(G).sort(([a],[b])=>(a<b?1:-1)*(a[0]==='V'||b[0]==='V'?1:-1)).map(([k,L])=>`<section>${hd(k,`<span class="dim">${L.length} film</span>`)}${L.map(f=>`<button class="fm" data-a="edit" data-k="film" data-v="${esc(f.id)}"><span class="row sp"><strong>${esc(f.title)}</strong>${+f.vote?`<span class="vt" role="img" aria-label="Voto ${esc(f.vote)} su 5">${[1,2,3,4,5].map(n=>`<i class="${n<=+f.vote?'on':''}"></i>`).join('')}</span>`:''}</span><span class="dim">${esc([f.year,f.seen&&'visto il '+dfmt(f.seen,{day:'numeric',month:'long'})].filter(Boolean).join(', '))}</span><p>${esc(f.desc)}</p></button>`).join('')}</section>`).join('')||'<p class="empty">Nessun film.</p>'}}};
+// I giochi di gruppo stanno in giochi.js
+if(window.Giochi)V.gio={n:'Giochi',ic:'<path d="M4.500 4.500h15v15h-15z"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="2.400"/>',head:Giochi.head,main:Giochi.main,info:()=>'Lupus, impostore e altri giochi di gruppo'};
 const gsaved=g=>sum(g.put),gspent=g=>{const t=trips().find(t=>t.n.toLowerCase()===g.name.trim().toLowerCase());return t?t.tot:0},locked=()=>r2(S.gol.reduce((t,g)=>t+Math.max(0,gsaved(g)-gspent(g)),0));
 // Quanto devono ridarti: prestiti e mesi arretrati degli abbonamenti
 // Saldo nascosto: scelta di questo dispositivo, fuori dai dati e dal backup. sal() scrive un saldo, sneg() lo segna in rosso
@@ -417,7 +420,7 @@ const evType=t=>{if(t.trim())S.diary[evD]=t;else delete S.diary[evD];$('toast').
 const diaSec=()=>{if(sel>today())return'';const t=S.diary[sel],n=S.mood[sel];return`<section>${hd('Com’è andata',btn('momon','Il mese','lnk')+btn('eve',t||n?'Modifica':'Scrivi','lnk'))}${n?`<p class="dim row" style="gap:6px;padding-bottom:10px">${moI(n)}Giornata ${MO[n].toLowerCase()}</p>`:''}${t?`<p class="dia">${esc(t)}</p>`:''}</section>`};
 // All'apertura: la sera il riepilogo, di giorno il promemoria. Mai tutti e due insieme
 const recT=()=>{if(recMsg.length)toast(recMsg.length===1?`Registrata da sola: ${recMsg[0][0]}`:`${recMsg.length} ricorrenti registrate`);recMsg=[]};
-const hello=()=>{const D=evNow();alDay();if(!S.off&&D&&!(al.eve>=D))return eve(D);if(new Date().getHours()<5)return recT();brief()};
+const hello=()=>{if(window.Giochi?.aperto())return;const D=evNow();alDay();if(!S.off&&D&&!(al.eve>=D))return eve(D);if(new Date().getHours()<5)return recT();brief()};
 const opts=(k,t)=>S[k].filter(c=>!t||c.type===t).map(c=>[c.id,c.name]);
 const noCat=v=>v.cat==='__x'?[['__x','Scegli la categoria']]:[];
 const accs=n=>[...opts('acc'),['',n||'Nessun conto']],lastA=()=>S.acc.some(a=>a.id===S.last)?S.last:S.acc[0]?.id||'';

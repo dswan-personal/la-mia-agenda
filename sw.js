@@ -7,6 +7,7 @@ const PREFISSO = 'mia-agenda-app-';
 const CACHE = PREFISSO + VERSIONE;
 const FILE = [
   './',
+  'giochi.js',
   'manifest.webmanifest',
   'icone/icona-180.png',
   'icone/icona-192.png',
