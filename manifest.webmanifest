@@ -2,7 +2,7 @@
   "id": "./",
   "name": "La mia agenda",
   "short_name": "Agenda",
-  "description": "Calendario, finanze, battute e film",
+  "description": "Calendario, finanze, palestra, battute e film",
   "lang": "it",
   "start_url": "./",
   "scope": "./",
