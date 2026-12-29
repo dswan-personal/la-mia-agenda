@@ -509,7 +509,7 @@ const css=document.createElement('style');css.textContent=`
 #gio h2{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere;outline:0}#gio h3{font-size:17px;font-weight:600;margin-top:10px}
 #gio .big{font-size:26px;line-height:1.3;font-weight:500;overflow-wrap:anywhere}
 #gio .ok,#gio .gsec{min-height:52px;width:100%;text-align:center;border-radius:10px;padding:10px 16px;font-weight:600}#gio .gsec{color:var(--acc);background:var(--tint)}#gio .ok:disabled{background:var(--line);color:var(--dim);opacity:1}
-#gio.pas,#gio.pas .gt{background:var(--top)}#gio.pas .gc,#gio.pas .gc .dim{color:#fff}#gio.pas .gc .dim{color:var(--on2)}#gio.pas .gf .ok{background:#fff;color:#123f4a}#gio.pas h2{font-size:40px}
+#gio.pas,#gio.pas .gt{background:var(--top)}#gio.pas .gc,#gio.pas .gc .dim{color:#fff}#gio.pas .gc .dim{color:var(--on2)}#gio.pas .gf .ok{background:#fff;color:#123f4a}#gio.pas .gf .ok:disabled{background:#ffffff1f;color:#b5ced3}#gio.pas h2{font-size:40px}
 #gio.bum,#gio.bum .gt{background:#a93219}#gio.bum .gc,#gio.bum .gc .dim{color:#fff}#gio.bum h2{font-size:64px}#gio.bum .gf .ok{background:#fff;color:#7d2310}
 #gio .gn{display:flex;flex-wrap:wrap;gap:8px}#gio .gn button{padding:8px 16px;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);max-width:100%;overflow-wrap:anywhere}
 #gio .gn [aria-pressed=true]{background:var(--acc);color:var(--onacc);box-shadow:none;font-weight:600}
@@ -519,6 +519,10 @@ const css=document.createElement('style');css.textContent=`
 :is(#gio,#gio-pagina) .sw{flex:none;width:46px;height:28px;border-radius:28px;background:var(--dim);position:relative}:is(#gio,#gio-pagina) .sw::after{content:"";position:absolute;inset:3px auto 3px 3px;width:22px;border-radius:22px;background:#fff;transition:transform .15s}:is(#gio,#gio-pagina) [aria-checked=true] .sw{background:var(--acc)}:is(#gio,#gio-pagina) [aria-checked=true] .sw::after{transform:translateX(18px);background:var(--onacc)}
 #gio .gp{display:grid;gap:12px}#gio .gp button{background:var(--card);border-radius:14px;padding:22px 18px;font-size:21px;line-height:1.3;font-weight:500;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;overflow-wrap:anywhere}#gio .gp .dim{font-weight:400}
 #gio .gq{background:var(--card);border-radius:14px;padding:24px 18px}#gio .seg{background:var(--card);margin:0}#gio .seg [aria-pressed=true]{background:var(--acc);color:var(--onacc)}
+#gio .cs{flex:1 1 auto;min-height:280px;position:relative;overflow:hidden;border-radius:18px;background:#fff;color:#152023}
+#gio .cp{position:absolute;inset:auto 0 0;height:66%;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px 20px;text-align:center}#gio .cp b{font-size:32px;line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere}#gio .cp span{color:#5a686b}
+#gio .cv{position:absolute;inset:0;width:100%;border-radius:18px;background:#1d6376;color:#fff;padding:24px 20px;display:flex;flex-direction:column;gap:4px;touch-action:none;-webkit-touch-callout:none;cursor:grab;transition:transform .18s ease-out;opacity:1;outline-offset:-6px;will-change:transform}#gio .cv.su{transition:none;cursor:grabbing}#gio .cv:focus-visible{outline-color:#fff}
+#gio .cd{color:#d5e6ea}#gio .cg{margin-top:auto;display:grid;justify-items:center;gap:6px;text-align:center}#gio .cg svg{width:32px;height:32px;color:#fff}
 #gio .tm{font-size:56px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
 #gio details summary{padding:0}#gio details p{padding-block:4px}`;
 document.head.append(css);
@@ -574,8 +578,8 @@ const mmss=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`;
 
 const S={
 imp(p){const G=p.gio,I=G.filter(x=>x.r==='i').map(x=>esc(x.n)),piu=I.length>1;
- if(p.f==='dai'){const x=G[p.i];if(!p.ap)return passa(x.n);
-  return{t:x.r==='i'?'Sei l’impostore':esc(p.w),c:x.r==='i'?`<p>Non farti scoprire: ascolta gli altri e bluffa.</p>${p.ind?`<p>Indizio: la parola è del genere <strong>${esc(p.c)}</strong>.</p>`:''}${piu?`<p class="dim">Gli impostori sono ${I.length}, ma non sai chi è con te.</p>`:''}`:`<p>È la parola segreta. Fai capire che la sai, senza renderla facile all’impostore.</p>${p.ind?`<p class="dim">Genere: ${esc(p.c)}</p>`:''}`,f:ok('nascondi','Ho visto, nascondi'),m:true}}
+ if(p.f==='dai'){const x=G[p.i],y=G[p.i+1],si=x.r==='i';
+  return{c:`<div class="cs"><div class="cp" aria-hidden="true"><b>${si?'Sei l’impostore':esc(p.w)}</b><span>${si?(p.ind?`Indizio: ${esc(p.c)}`:'Ascolta e bluffa')+(piu?`. Siete in ${I.length}`:''):p.ind?`Genere: ${esc(p.c)}`:'È la parola segreta'}</span></div><button type="button" class="cv" data-carta aria-describedby="gio-c"><span class="cd">Tocca a</span><h2 id="gio-t">${esc(x.n)}</h2><span class="cd cg" id="gio-c"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>Tieni il dito sulla card e tirala su. Quando lo togli si richiude.</span></button></div>`,f:ok('nascondi',y?`Passa il telefono a ${esc(y.n)}`:'Tutti pronti, si gioca',p.visto?'':'disabled'),k:'pas'}}
  if(p.f==='gioca')return{t:`Inizia ${esc(G[p.primo].n)}`,c:`<p class="big">Uno alla volta, dite una parola legata a quella segreta.</p><p class="dim">Fate uno o due giri, poi discutete e votate. ${piu?`Gli impostori all’inizio erano ${I.length}.`:'L’impostore è uno solo.'}</p>`,f:ok('voto','Votiamo')+sec('svela','Svela tutto'),m:true};
  if(p.f==='voto')return{t:'Chi è l’impostore?',c:`<p class="dim">Votate per alzata di mano e toccate chi ha preso più voti.</p>${scelte(vivi(p),p.s)}`,f:ok('elimina','Conferma',p.s==null?'disabled':'')+sec('torna','Torniamo a parlare')};
  if(p.f==='esito'){const x=G[p.s],si=x.r==='i',N=G.filter(y=>y.v&&y.r==='i').length;
@@ -641,7 +645,7 @@ const A={
  inizia(){suona();M.p=nuova(pag);pag=null;avanti()},
  ancora(){const g=M.p.g;if(attivi().length<GIOCHI[g].min)return A.cambia();M.p=nuova(g);avanti()},cambia(){pag=M.p.g;err='';disegna()},
  mostra(p){M.p.ap=true;M.p.s=null;avanti()},
- nascondi(){const p=M.p;p.ap=false;p.s=null;p.i++;
+ nascondi(){const p=M.p;p.ap=p.visto=false;p.s=null;p.i++;
   if(p.f==='dai'&&p.i>=p.gio.length)p.f=p.g==='imp'?'gioca':'sera';else if(p.f==='notte'&&p.i>=vivi(p).length)lupAlba(p);avanti()},
  sc(v){M.p.s=M.p.s===+v?null:+v;salva();disegna(true)},
  voto(){M.p.f='voto';M.p.s=null;avanti()},torna(){M.p.f='gioca';avanti()},
@@ -666,6 +670,19 @@ const FERMI=['sc','conta','nome','opz','modo','meno','piu','pulisci','esci'];
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||b.disabled)return;if(D.contains(b)&&!FERMI.includes(b.dataset.g)&&Date.now()-tocco<400)return;A[b.dataset.g]?.(b.dataset.v)});
 D.addEventListener('submit',e=>{e.preventDefault();const n=D.querySelector('#gio-n').value.trim().replace(/\s+/g,' ');if(!n)return;const x=M.nomi.find(o=>o.n.toLowerCase()===n.toLowerCase());err='';if(x?.on)err=`${x.n} c’è già. Aggiungi l’iniziale del cognome.`;else if(x)x.on=true;else M.nomi.push({n,on:true});salva();disegna(true);const i=D.querySelector('#gio-n');if(err)i.value=n;i.focus()});
 D.addEventListener('change',e=>{if(e.target.dataset.o){O()[e.target.dataset.o]=e.target.value;salva()}});
+
+// La card dell'impostore: segue il dito verso l'alto e ricade appena lo si toglie
+let dito=null;
+const alza=(c,y)=>{const h=c.offsetHeight,d=Math.max(-h*.7,Math.min(0,y));c.style.transform=d?`translateY(${d}px)`:'';if(d<-h*.45&&M.p&&!M.p.visto){M.p.visto=true;salva();const b=D.querySelector('.gf .ok');if(b)b.disabled=false}};
+const cala=()=>{const c=D.querySelector('.cv');dito=null;if(!c)return;c.classList.remove('su');c.style.transform='';D.querySelector('.cp').setAttribute('aria-hidden','true')};
+D.addEventListener('pointerdown',e=>{const c=e.target.closest('.cv');if(!c||dito||e.button)return;dito={id:e.pointerId,y:e.clientY,c};c.classList.add('su');try{c.setPointerCapture(e.pointerId)}catch{}});
+D.addEventListener('pointermove',e=>{if(dito?.id===e.pointerId)alza(dito.c,e.clientY-dito.y)});
+for(const t of['pointerup','pointercancel','lostpointercapture'])D.addEventListener(t,e=>{if(dito?.id===e.pointerId)cala()});
+D.addEventListener('contextmenu',e=>{if(e.target.closest('.cv'))e.preventDefault()});
+// Con la tastiera: la card resta su finché si tiene premuto Spazio o Invio
+D.addEventListener('keydown',e=>{const c=e.target.closest('.cv');if(c&&/^( |Enter|ArrowUp)$/.test(e.key)){e.preventDefault();alza(c,-c.offsetHeight);D.querySelector('.cp').removeAttribute('aria-hidden')}});
+D.addEventListener('keyup',e=>{if(e.target.closest('.cv'))cala()});D.addEventListener('focusout',e=>{if(e.target.closest?.('.cv'))cala()});
+window.addEventListener('blur',cala);document.addEventListener('visibilitychange',cala);
 
 window.Giochi={head:()=>'<p class="dim" style="margin-top:4px">Si gioca in gruppo con un telefono solo.</p>',main:pagina,aperto:()=>D.open};
 })();
