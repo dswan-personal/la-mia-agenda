@@ -139,6 +139,68 @@ Avere sempre ragione senza essere creduto|Avere torto ma con tutti dalla tua
 Rinunciare ai sogni di notte|Rinunciare alle vacanze
 Che tutti sappiano quanto guadagni|Che tutti sappiano cosa cerchi su internet
 Dimenticare come si legge|Dimenticare come si nuota, si guida e si va in bici`,
+'Dilemmi tosti':`Sapere la verità su un tradimento|Non saperla mai e vivere sereno
+Essere ricordato per un errore|Non essere ricordato affatto
+Rivivere il giorno più bello|Cancellare il giorno più brutto
+Perdere la vista|Perdere l’udito
+Dire a un amico che il partner lo tradisce|Tacere e farti scoprire che lo sapevi
+Rinunciare all’amore|Rinunciare all’amicizia
+Essere amato più di quanto ami|Amare più di quanto sei amato
+Conoscere la data della tua morte|Conoscere quella di chi ami
+Una vita breve e piena|Una vita lunga e noiosa
+Avere figli che ti odiano ma felici|Avere figli che ti adorano ma infelici
+Salvare il tuo cane|Salvare uno sconosciuto
+Prenderti la colpa per un amico|Lasciare che un innocente paghi per lui
+Essere temuto|Essere ignorato
+Perdonare chi non si è scusato|Non essere mai perdonato
+Vivere in un mondo senza bugie|Vivere in un mondo senza segreti
+Cambiare il tuo aspetto per sempre|Cambiare il tuo carattere per sempre
+Essere il peggiore in un gruppo di geni|Essere il migliore in un gruppo di incapaci
+Dimenticare il tuo primo amore|Essere dimenticato da lui
+Sentire tutto quello che dicono di te|Non sapere mai cosa pensano di te
+Rinunciare ai ricordi dell’infanzia|Rinunciare ai ricordi degli ultimi cinque anni
+Seguire sempre la testa|Seguire sempre il cuore
+Scoprire che la tua vita è un sogno|Scoprire che è un programma televisivo
+Avere ragione e restare solo|Dare ragione agli altri e restare in compagnia
+Vedere una volta chi non c’è più|Conoscere prima chi arriverà
+Non poter più chiedere scusa|Non poter più dire grazie
+Essere giudicato per il tuo giorno peggiore|Essere giudicato per i tuoi pensieri
+Lasciare tutto e ricominciare da zero|Non poter mai più cambiare niente
+Un segreto che ti rovina la vita|Un segreto che la rovina a un altro
+Non provare più dolore|Non provare più paura
+Avere una seconda possibilità con una persona|Avere una seconda possibilità con una scelta
+Crescere senza fratelli né amici|Crescere senza mai un momento da solo
+Che i tuoi sappiano tutto di te|Sapere tutto dei tuoi`,
+'Soldi e lavoro':`Duemila euro al mese senza lavorare|Diecimila lavorando sei giorni su sette
+Il lavoro dei tuoi sogni pagato poco|Un lavoro odioso pagato benissimo
+Un milione adesso|Tremila euro al mese per sempre
+Lavorare con il tuo migliore amico|Lavorare con il tuo partner
+Essere il capo odiato da tutti|Essere il dipendente che nessuno ascolta
+Trovare mille euro e restituirli|Perderne mille e non dirlo a nessuno
+Lavorare solo di notte|Lavorare tutti i fine settimana
+Una casa di proprietà in un posto brutto|L’affitto a vita in un posto bellissimo
+Prestare diecimila euro a un amico|Chiederli in prestito a lui
+Diventare ricco grazie a un’idea rubata|Restare povero mentre altri si arricchiscono con la tua
+Vincere alla lotteria e dirlo a tutti|Vincere e non poterlo dire a nessuno
+Fallire con la tua azienda|Non averci mai provato
+Un collega che ti ruba il merito|Un collega che ti dà sempre la colpa
+Andare in pensione a quarant’anni con poco|Andarci a settanta con tantissimo
+Un anno sabbatico senza soldi|Un anno di lavoro con stipendio triplo
+Che tutti vedano il tuo conto in banca|Che tutti vedano la tua cronologia
+Pagare sempre tu la cena|Non poterla mai offrire
+Un’auto di lusso senza soldi per la benzina|Una vecchia utilitaria con il pieno infinito
+Lavorare all’estero e tornare due volte l’anno|Non poter mai uscire dalla tua regione
+Licenziare un amico|Farti licenziare al posto suo
+Avere un talento che non rende niente|Fare soldi con una cosa che ti annoia
+Una cena da mille euro|Cento cene da dieci
+Ereditare una villa infestata|Ereditare un debito piccolo
+Fare un discorso davanti a tutta l’azienda|Pulire i bagni dell’azienda per una settimana
+Avere tutto gratis ma di seconda mano|Avere tutto nuovo ma a prezzo doppio
+Lavorare da casa per sempre|Non poter mai lavorare da casa
+Guadagnare più di tutti i tuoi amici|Guadagnare tutti la stessa cifra media
+Smettere di lavorare e annoiarti|Lavorare sempre e divertirti
+Spendere tutto e godertela|Risparmiare tutto e sentirti al sicuro
+Rispondere al capo in vacanza|Non andare mai in vacanza`,
 'Spinte':`Sesso con la luce accesa|Sesso solo al buio
 Rinunciare al sesso per un anno|Rinunciare al telefono per un anno
 Baciare la persona alla tua destra|Baciare la persona alla tua sinistra
@@ -295,6 +357,68 @@ finito un barattolo di crema in un giorno
 guardato una serie di nascosto da chi la guardava con me
 usato il telefono in bagno per più di mezz’ora
 parlato con un animale come se mi rispondesse`,
+'Cose rare':`vinto più di cento euro al gioco
+visto l’alba e il tramonto nello stesso giorno senza dormire in mezzo
+parlato con una persona famosa
+dormito in una tenda sotto la pioggia
+viaggiato da solo in un altro Paese
+fatto un discorso davanti a più di cento persone
+guidato per più di otto ore in un giorno
+mangiato qualcosa senza sapere che cosa fosse, e continuato
+trovato dei soldi per terra e cercato il proprietario
+salvato un animale
+cambiato una ruota
+fatto da testimone a un matrimonio
+passato un Capodanno da solo
+preso un aereo senza bagaglio
+visto un fantasma, o creduto di vederlo
+recitato su un palco
+dormito in aeroporto
+donato il sangue
+nuotato dove non si toccava e avuto paura
+litigato con uno sconosciuto per un parcheggio
+chiamato i soccorsi per qualcun altro
+fatto più di trenta chilometri a piedi in un giorno
+finito una partita a Monopoly
+letto un libro intero in un giorno
+passato un giorno intero senza telefono
+vinto una coppa o una medaglia
+scritto una canzone o una poesia
+assaggiato il cibo del cane o del gatto
+sbagliato casa ed entrato in quella di un altro
+incontrato qualcuno del mio paese dall’altra parte del mondo
+ricevuto un regalo da uno sconosciuto
+fatto un sogno che poi è successo davvero`,
+'Da confessare':`tifato perché un amico si lasciasse
+votato qualcosa o qualcuno solo per non litigare
+fatto pace solo perché mi serviva un favore
+provato invidia per la felicità di un amico
+cancellato una foto perché un altro era venuto meglio
+dato un consiglio sbagliato apposta
+lasciato che qualcuno si prendesse la colpa al posto mio
+fatto finta di non ricordare una promessa
+pensato di sparire e ricominciare da un’altra parte
+letto un diario non mio
+sperato che annullassero un appuntamento che avevo proposto io
+fatto un regalo solo per ricevere qualcosa in cambio
+detto «non sono arrabbiato» mentre lo ero moltissimo
+raccontato il segreto di un amico
+continuato una relazione solo per abitudine
+finto di essere felice per qualcuno
+preso il merito di un lavoro non mio
+fatto piangere qualcuno e non chiesto scusa
+rifiutato un invito dicendo la verità: non avevo voglia
+fatto una cosa solo per poterla pubblicare
+mentito al medico
+cambiato opinione per piacere a qualcuno
+tenuto il resto sbagliato senza dirlo
+fatto ascoltare un vocale privato ad altri
+pensato «ho sbagliato persona» durante una storia
+evitato qualcuno per non restituirgli dei soldi
+finto di dormire per non parlare
+controllato la posizione di qualcuno
+rimpianto un «no» per anni
+lasciato una mancia misera e scappato via`,
 'Spinte':`fatto sesso al primo appuntamento
 fatto sesso in macchina
 fatto sesso in un luogo pubblico
@@ -1223,7 +1347,201 @@ Selfie|Braccio lungo
 Fidanzamento|Ginocchio
 Oroscopo|Ascendente
 Lotteria|Biglietto
-Multa|Tergicristallo`.split('\n').map(x=>x.split('|'));
+Multa|Tergicristallo
+Memento|Fotografie
+Shutter Island|Faro
+Il sesto senso|Freddo
+American Beauty|Petali
+Quasi amici|Autista
+Il favoloso mondo di Amélie|Nano da giardino
+Arancia meccanica|Latte
+2001: Odissea nello spazio|Osso
+Psycho|Doccia
+Gli uccelli|Gabbia
+Taxi Driver|Insonnia
+Scarface|Mondo
+Quei bravi ragazzi|Aglio tagliato sottile
+Kill Bill|Lista
+Le iene|Colori
+Il silenzio degli innocenti|Chianti
+Seven|Peccati
+Donnie Darko|Coniglio
+Her|Voce
+Cast Away|Pallone
+The Terminal|Passaporto
+Prova a prendermi|Assegni
+The Wolf of Wall Street|Penna
+Whiplash|Bacchette
+Il cigno nero|Piume
+Black Panther|Artigli
+La forma dell’acqua|Vasca da bagno
+Edward mani di forbice|Siepi
+Beetlejuice|Tre volte
+La fabbrica di cioccolato|Biglietto
+Kung Fu Panda|Ravioli
+Inside Out|Emozioni
+Coco|Chitarra e petali
+Il pianista|Barattolo
+Nuovo Cinema Paradiso|Baci tagliati
+La dolce vita|Fontana
+Ladri di biciclette|Manifesti
+Johnny Stecchino|Banane
+Non ci resta che piangere|Dogana
+Lo chiamavano Trinità|Fagioli in padella
+Il ciclone|Agriturismo
+Smetto quando voglio|Laureati
+Santa Maradona|Coinquilini
+L’ultimo bacio|Trentenni
+C’è ancora domani|Lettera
+The Last of Us|Funghi
+Chernobyl|Grafite
+Westworld|Cappello bianco o nero
+Sherlock|Palazzo mentale
+Mad Men|Sigarette
+Better Call Saul|Avvocato
+House of Cards|Sguardo in camera
+Suits|Memoria
+The Mentalist|Tè
+Colombo|Impermeabile
+Happy Days|Giubbotto
+Willy, il principe di Bel-Air|Spinta in piscina
+Dawson’s Creek|Barca a remi
+Emily in Paris|Basco
+La regina degli scacchi|Pillole verdi
+Romanzo criminale|Soprannomi
+Suburra|Litorale
+Freud|Lettino
+Darwin|Fringuelli
+Isaac Newton|Caduta
+Nikola Tesla|Corrente
+Marie Curie|Bagliore
+Alan Turing|Codice
+Archimede|Vasca
+Pitagora|Lati
+Socrate|Cicuta
+Nerone|Lira
+Marco Polo|Seta
+Machiavelli|Fine
+Casanova|Seduzione
+Caravaggio|Ombra
+Salvador Dalí|Orologi molli
+Frida Kahlo|Sopracciglia
+Andy Warhol|Barattolo di zuppa
+Banksy|Bomboletta
+Beethoven|Sordità
+Vivaldi|Quattro
+Fabrizio De André|Genova
+Lucio Battisti|Bionda
+Franco Battiato|Centro di gravità
+Rino Gaetano|Cielo
+Pino Daniele|Tazzina
+Zucchero|Miele
+Caparezza|Ricci
+Ultimo|Classifica al contrario
+Marco Mengoni|Falsetto
+Mahmood|Barrio
+Lazza|Cenere
+Geolier|Dialetto
+Marracash|Persona
+Kurt Cobain|Camicia a quadri
+Jimi Hendrix|Chitarra bruciata
+Amy Winehouse|Eyeliner
+Adele|Età
+Daft Punk|Casco
+Coldplay|Bracciali luminosi
+Pink Floyd|Prisma
+Federico Fellini|Sciarpa
+Quentin Tarantino|Piedi
+Alfred Hitchcock|Profilo
+Stanley Kubrick|Simmetria
+Paolo Villaggio|Nuvola
+Renato Pozzetto|Campagna
+Nanni Moretti|Vespa d’estate
+Toni Servillo|Giacca gialla
+Marco Pantani|Pelata
+Alberto Tomba|Bomba
+Pietro Mennea|Diciannove e settantadue
+Andre Agassi|Parrucca
+Kobe Bryant|Mamba
+José Mourinho|Manette
+Carlo Ancelotti|Sopracciglio
+Arrigo Sacchi|Pressing
+Gianluca Vacchi|Vestaglia
+Miuccia Prada|Triangolo
+Giorgio Armani|Blu e greige
+Rita Levi-Montalcini|Capelli candidi
+Margherita Hack|Gatti e stelle
+Samantha Cristoforetti|Capelli all’insù
+Déjà-vu|Glitch
+Effetto placebo|Zucchero in pillola
+Karma|Boomerang
+Lunedì|Lentezza
+Ora legale|Lancetta
+Burocrazia|Marca da bollo
+Silenzio|Neve
+Nostalgia|Scatola in soffitta
+Jet lag|Colazione di notte
+Insonnia|Soffitto
+Prurito|Contagioso
+Solletico|Impossibile da soli
+Singhiozzo|Spavento
+Ombra|Mezzogiorno
+Eco|Montagna
+Miraggio|Asfalto
+Origami|Gru
+Labirinto|Filo
+Clessidra|Capovolgere
+Bussola|Magnete
+Cassaforte|Orecchio attento
+Semaforo|Pazienza
+Rotonda|Precedenza
+Scala mobile|Tenere la destra
+Tapis roulant|Fermi in corsa
+Metal detector|Spiccioli
+Parafulmine|Tetto
+Passaporto|Foto seria
+Scontrino|Inchiostro che sparisce
+Testamento|Ultima parola
+Fototessera|Tendina
+Asta|Martelletto
+Asteroide|Dinosauri
+Aurora boreale|Verde
+Buco nero|Non si torna
+Marea|Attrazione
+Iceberg|Parte nascosta
+Triangolo delle Bermuda|Rotta
+Atlantide|Sommersa
+Area 51|Divieto
+Stonehenge|Solstizio
+Machu Picchu|Lama
+Petra|Canyon
+Alcatraz|Correnti
+Venere di Milo|Braccia
+Gioconda|Furto
+Urlo di Munch|Ponte
+Sagrada Família|Lavori infiniti
+Uovo di Colombo|Semplicità
+Cavallo di Troia|Dono
+Tallone d’Achille|Punto debole
+Vaso di Pandora|Curiosità
+Medusa|Sguardo
+Icaro|Troppo in alto
+Narciso|Riflesso
+Bradipo|Fretta
+Ornitorinco|Mosaico
+Lucciola|Intermittenza
+Mantide|Cena fatale
+Salmone|Controcorrente
+Cicala|Estate senza pensieri
+Tardigrado|Indistruttibile
+Wasabi|Naso
+Tartufo|Fiuto
+Liquirizia|Radice
+Zafferano|Oro
+Fonduta|Forchetta lunga
+Pasta madre|Rinfresco
+Gorgonzola|Muffa
+Assenzio|Fata`.split('\n').map(x=>x.split('|'));
 
 const R={l:['Lupo','Di notte scegli con gli altri lupi chi sbranare. Di giorno fai finta di niente.'],v:['Veggente','Ogni notte scopri se una persona è un lupo.'],g:['Guardia','Ogni notte proteggi una persona dai lupi, anche te. Non la stessa per due notti di fila.'],m:['Medium','Ogni notte scopri se la persona mandata al rogo il giorno prima era un lupo.'],c:['Contadino','Non hai poteri. Di giorno ragiona, parla e trova i lupi.']};
 
