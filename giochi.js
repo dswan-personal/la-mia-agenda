@@ -1591,7 +1591,7 @@ const css=document.createElement('style');css.textContent=`
 #gio .gf{padding-block:8px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:8px}#gio .gf:empty{padding-top:0}
 #gio h2{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere;outline:0}#gio h3{font-size:17px;font-weight:600;margin-top:10px}
 #gio .big{font-size:26px;line-height:1.3;font-weight:500;overflow-wrap:anywhere}
-#gio .ok,#gio .gsec{min-height:52px;width:100%;text-align:center;border-radius:10px;padding:10px 16px;font-weight:600}#gio .gsec{color:var(--acc);background:var(--tint)}#gio .ok:disabled{background:var(--line);color:var(--dim);opacity:1}
+#gio .ok,#gio .gsec{min-height:52px;width:100%;text-align:center;border-radius:10px;padding:10px 16px;font-weight:600}#gio .gsec{color:var(--acc);background:var(--tint)}#gio .gsec:disabled{color:var(--dim);opacity:.6}#gio .ok:disabled{background:var(--line);color:var(--dim);opacity:1}
 #gio.pas,#gio.pas .gt{background:var(--top)}#gio.pas .gc,#gio.pas .gc .dim{color:#fff}#gio.pas .gc .dim{color:var(--on2)}#gio.pas .gf .ok{background:#fff;color:#123f4a}#gio.pas .gf .ok:disabled{background:#ffffff1f;color:#b5ced3}#gio.pas h2{font-size:40px}
 #gio.bum,#gio.bum .gt{background:#a93219}#gio.bum .gc,#gio.bum .gc .dim{color:#fff}#gio.bum h2{font-size:64px}#gio.bum .gf .ok{background:#fff;color:#7d2310}
 #gio .gn{display:flex;flex-wrap:wrap;gap:8px}#gio .gn button{padding:8px 16px;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);max-width:100%;overflow-wrap:anywhere}
@@ -1649,13 +1649,17 @@ const nuova=g=>{const A=attivi(),n=A.length,o=O();
  if(g==='ov')return{g,f:'tocca',gio:A.map(n=>({n})),i:caso(n)};
  if(g==='bom')return{g,f:'pronti',...pescaC('bom')};
  return carta({g})};
-const carta=p=>{Object.assign(p,pescaC(p.g));p.a=p.b=0;return p};
+const conta=k=>{const A=accese(k),n=A.reduce((s,c)=>s+TESTI[k][c].length,0);return[Math.max(1,n-A.reduce((s,c)=>s+resto(k,c),0)),n]};
+const carta=p=>{Object.assign(p,pescaC(p.g));p.a=p.b=0;p.num=conta(p.g);return p};
+// Domande già viste in questa partita, con i loro voti: prima = quelle dietro, dopo = quelle davanti se si è tornati indietro
+const foto=p=>({x:p.x,c:p.c,a:p.a,b:p.b,num:p.num});
 
 /* ---------- Schermate comuni ---------- */
 const vivi=p=>p.gio.map((x,i)=>[x,i]).filter(([x])=>x.v);
 const scelte=(L,s)=>`<div class="gn">${L.map(([x,i])=>T('sc',esc(x.n),'',`data-v="${i}" aria-pressed="${s===i}"`)).join('')}</div>`;
 const passa=(n,x='Gli altri non devono guardare.')=>({t:esc(n),c:`<p class="dim" style="order:-1">Passa il telefono a</p><p class="dim">${x}</p>`,f:ok('mostra','Ci sono, fammi vedere'),k:'pas',m:true});
-const occhio=(k,p)=>{if(!p.c||!TESTI[k][p.c])return'';const A=accese(k),n=A.reduce((s,c)=>s+TESTI[k][c].length,0);return`<p class="dim" style="order:-1">${p.c}. Domanda ${Math.max(1,n-A.reduce((s,c)=>s+resto(k,c),0))} di ${n}</p>`};
+const occhio=(k,p)=>{if(!p.c||!TESTI[k][p.c])return'';const[i,n]=p.num||conta(k);return`<p class="dim" style="order:-1">${p.c}. Domanda ${i} di ${n}</p>`};
+const avantiIndietro=p=>ok('altra','Prossima')+sec('indietro','Torna alla precedente',p.prima?.length?'':'disabled');
 const ancora=ok('ancora','Un’altra partita')+sec('cambia','Cambia giocatori o regole');
 let conto=0;
 const mmss=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`;
@@ -1690,9 +1694,9 @@ lup(p){const G=p.gio,tel=p.modo==='tel',V=vivi(p);
  return{t:p.vince==='l'?(G.filter(x=>x.r==='l').length>1?'Vincono i lupi':'Vince il lupo'):'Vince il villaggio',c:`<p>${p.ultimo}</p><div class="gl">${G.map(x=>`<div><span>${esc(x.n)}</span><b${x.r==='l'?' class="red"':''}>${R[x.r][0]}</b></div>`).join('')}</div>`,f:ancora}},
 
 pref(p){const n=p.a+p.b,q=(k,t)=>T('conta',`<span>${esc(t)}</span><span class="dim">${n?`${p[k]} ${p[k]===1?'voto':'voti'}`:''}</span>`,'',`data-v="${k}"`);
- return{t:'Preferiresti…',c:`${occhio('pref',p)}<div class="gp">${q('a',p.x[0])}${q('b',p.x[1])}</div><p class="dim">Toccate una risposta per ogni voto. Chi è in minoranza si deve spiegare.</p>`,f:ok('altra','Prossima'),m:true}},
-nhm(p){return{t:'Non ho mai…',c:`${occhio('nhm',p)}<p class="big gq">${esc(p.x)}</p><p class="dim">Chi invece l’ha fatto alza la mano. Il gruppo può chiedere i dettagli.</p>`,f:ok('altra','Prossima'),m:true}},
-chi(p){return{t:'Chi è più probabile che…',c:`${occhio('chi',p)}<p class="big gq">${esc(p.x)}?</p><p class="dim">Contate fino a tre e indicate tutti insieme.</p>`,f:ok('altra','Prossima'),m:true}},
+ return{t:'Preferiresti…',c:`${occhio('pref',p)}<div class="gp">${q('a',p.x[0])}${q('b',p.x[1])}</div><p class="dim">Toccate una risposta per ogni voto. Chi è in minoranza si deve spiegare.</p>`,f:avantiIndietro(p),m:true}},
+nhm(p){return{t:'Non ho mai…',c:`${occhio('nhm',p)}<p class="big gq">${esc(p.x)}</p><p class="dim">Chi invece l’ha fatto alza la mano. Il gruppo può chiedere i dettagli.</p>`,f:avantiIndietro(p),m:true}},
+chi(p){return{t:'Chi è più probabile che…',c:`${occhio('chi',p)}<p class="big gq">${esc(p.x)}?</p><p class="dim">Contate fino a tre e indicate tutti insieme.</p>`,f:avantiIndietro(p),m:true}},
 ov(p){const n=esc(p.gio[p.i].n);if(p.f==='tocca')return{t:n,c:'<p class="dim" style="order:-1">Tocca a</p>',f:ok('ov','Verità','data-v="ver"')+ok('ov','Obbligo','data-v="obb"'),m:true};
  return{t:`${n}, ${p.q==='ver'?'verità':'obbligo'}`,c:`${occhio(p.q,p).replace('Domanda',p.q==='ver'?'Domanda':'Prova')}<p class="big gq">${esc(p.x)}</p>`,f:ok('turno','Fatto, a chi tocca?')+sec('ov',p.q==='ver'?'Un’altra domanda':'Un’altra prova',`data-v="${p.q}"`),m:true}},
 bom(p){if(p.f==='via')return{t:esc(p.x),c:'<p class="big">Di’ una risposta e passa il telefono. Veloce!</p>',k:'pas',m:true};
@@ -1744,7 +1748,8 @@ const A={
  scegli(){const p=M.p;if(p.s==null)return;p.az[p.modo==='tel'?vivi(p)[p.i][1]:p.ch[p.i]]=p.s;p.s=null;avanti()},
  chiama(){const p=M.p;p.s=null;if(++p.i>=p.ch.length)lupAlba(p);avanti()},
  giorno(){suona();M.p.f='giorno';M.p.t=Date.now()+18e4;avanti()},
- altra(){carta(M.p);avanti()},conta(v){M.p[v]++;salva();disegna(true)},
+ altra(){const p=M.p;p.prima=[...(p.prima||[]),foto(p)].slice(-100);if(p.dopo?.length)Object.assign(p,p.dopo.pop());else carta(p);avanti()},
+ indietro(){const p=M.p;if(!p.prima?.length)return;(p.dopo??=[]).push(foto(p));Object.assign(p,p.prima.pop());avanti()},conta(v){M.p[v]++;salva();disegna(true)},
  ov(v){const p=M.p;p.f='carta';p.q=v;Object.assign(p,pescaC(v));avanti()},
  turno(){const p=M.p,n=p.gio.length;p.i=(p.i+1+caso(n-1))%n;p.f='tocca';avanti()},
  accendi(){suona();M.p.f='via';avanti();const t=2e4+caso(45e3);miccia(Date.now()+t,t)},
