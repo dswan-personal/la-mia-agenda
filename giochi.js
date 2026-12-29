@@ -545,7 +545,7 @@ const riga=k=>`<button class="fm" data-g="gioco" data-v="${k}"><span class="row 
 const pagina=()=>`<div id="gio-pagina">${M.p&&M.p.f!=='fine'&&GIOCHI[M.p.g].min?`<section><div class="row sp" style="min-height:52px"><span>Partita a ${GIOCHI[M.p.g].n} in corso</span>${T('riprendi','Riprendi','lnk')}</div></section>`:''}
 <section><div class="row hd"><h2 class="g">Con un segreto</h2></div>${riga('imp')}${riga('lup')}</section>
 <section><div class="row hd"><h2 class="g">Si parte subito</h2></div>${['pref','nhm','chi','ov','bom'].map(riga).join('')}</section>
-<section><button type="button" role="switch" class="row sp" style="width:100%;min-height:56px" aria-checked="${!!O().sp}" data-g="spinte"><span>Domande spinte<span class="dim" style="display:block">Solo tra adulti. Chi non vuole rispondere salta.</span></span><span class="sw"></span></button></section></div>`;
+<section><div class="row hd"><h2 class="g">Impostazioni</h2></div><button type="button" role="switch" class="row sp" style="width:100%;min-height:56px;padding-block:10px;border-top:1px solid var(--line);border-radius:0" aria-checked="${!!O().sp}" data-g="spinte"><span>Domande spinte<span class="dim" style="display:block">Solo tra adulti. Chi non vuole rispondere salta.</span></span><span class="sw"></span></button></section></div>`;
 
 /* ---------- Chi gioca e opzioni ---------- */
 const lupiOk=n=>n<7?1:n<11?2:3,lupiMax=n=>Math.max(1,(n-1)>>1);
