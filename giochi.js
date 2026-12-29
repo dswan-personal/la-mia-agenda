@@ -326,6 +326,147 @@ const PAR={
 'Situazioni':'Matrimonio,Colloquio di lavoro,Primo appuntamento,Compleanno,Trasloco,Esame,Temporale,Coda in autostrada,Capodanno,Funerale,Vacanza,Blackout,Grigliata,Laurea,Concerto,Addio al celibato,Picnic,Visita medica,Luna di miele,Saldi,Sciopero dei treni,Pranzo di Natale,Riunione di condominio,Esame della patente,Gita scolastica'};
 for(const k in PAR)PAR[k]=PAR[k].split(',');
 
+/* Domande spinte: solo se accese, con il tasto nella pagina dei giochi */
+const SPINTE={
+pref:`Sesso con la luce accesa|Sesso solo al buio
+Rinunciare al sesso per un anno|Rinunciare al telefono per un anno
+Baciare la persona alla tua destra|Baciare la persona alla tua sinistra
+Che i tuoi ti sorprendano sul più bello|Sorprendere tu i tuoi
+Un partner bravissimo a letto ma noioso|Un partner divertentissimo ma negato a letto
+Farlo in spiaggia|Farlo in macchina
+Mandare per sbaglio una foto spinta al capo|Mandarla nella chat di famiglia
+Sapere con quante persone è stato il tuo partner|Che lui o lei sappia con quante sei stato tu
+Solo preliminari per sempre|Mai più preliminari
+Una notte con un ex|Una notte con uno sconosciuto
+Una notte con una celebrità senza poterlo dire|Non farlo ma tutti credono di sì
+Essere troppo rumoroso|Fare il silenzio più totale
+Fare il bagno nudo in mare con tutti i presenti|Leggere a tutti la tua chat più bollente
+Un partner che ride durante|Un partner che commenta tutto
+Dire il nome sbagliato a letto|Sentirti chiamare con il nome sbagliato
+Sesso appena svegli|Sesso prima di dormire
+Una storia segreta con un collega|Una storia segreta con un amico
+Farlo sempre nello stesso posto|Farlo mai due volte nello stesso posto
+Un vicino che sente tutto|Sentire tutto del vicino
+Rinunciare ai baci|Rinunciare al sesso
+Uno spogliarello davanti al gruppo|Guardare lo spogliarello di chi hai di fronte
+Che si sappia la tua fantasia più strana|Sapere quella di tutti i presenti
+Due minuti indimenticabili|Due ore così così
+Una cosa a tre con due sconosciuti|Una cosa a tre con due amici
+Essere lasciato subito dopo|Addormentarti durante`.split('\n').map(x=>x.split('|')),
+nhm:`fatto sesso al primo appuntamento
+fatto sesso in macchina
+fatto sesso in un luogo pubblico
+mandato una foto spinta
+ricevuto una foto spinta che non avevo chiesto
+detto il nome sbagliato a letto
+finto un orgasmo
+fatto un bagno nudo in compagnia
+baciato due persone nella stessa sera
+baciato qualcuno del mio stesso sesso
+baciato qualcuno che è in questa stanza
+fatto un sogno erotico su qualcuno che è in questa stanza
+avuto un’amicizia con benefici
+fatto sesso con un ex dopo la fine della storia
+avuto una storia con un collega
+usato un’app di incontri solo per una notte
+comprato qualcosa in un sexy shop
+usato le manette o una benda
+fatto una cosa a tre
+pensato a un’altra persona durante il sesso
+tradito qualcuno
+fatto da amante a qualcuno
+rischiato di essere scoperto sul più bello
+svegliato i vicini o i coinquilini
+scritto messaggi bollenti mentre lavoravo
+fatto uno spogliarello per qualcuno
+avuto un succhiotto da nascondere
+fatto sesso nella doccia
+fatto sesso in casa dei miei con loro presenti
+riso nel momento meno adatto a letto
+avuto una cotta per il partner di un amico
+lasciato casa di qualcuno prima che si svegliasse`.split('\n'),
+chi:`faccia sesso stasera
+abbia la fantasia più strana
+sia stato con più persone
+sia più rumoroso a letto
+abbia un cassetto segreto sul comodino
+mandi una foto spinta alla persona sbagliata
+finisca a letto con un ex
+faccia sesso al primo appuntamento
+venga scoperto sul più bello
+baci qualcuno di questa stanza
+abbia già baciato qualcuno di questa stanza
+dica il nome sbagliato a letto
+si addormenti durante
+si spogli per scommessa
+finisca in una cosa a tre
+abbia le chat più bollenti sul telefono
+porti a casa un cameriere
+abbia una storia segreta proprio adesso
+faccia sesso nel posto più assurdo
+duri meno di quanto racconta
+racconti tutti i dettagli il giorno dopo
+scappi prima di colazione
+si innamori dopo una notte sola
+faccia colpo senza accorgersene
+abbia finto più spesso
+proponga lui o lei di giocare con le manette
+conosca meglio il sexy shop della zona
+arrossisca per questa domanda`.split('\n'),
+ver:`Qual è il posto più strano in cui hai fatto sesso?
+Qual è la tua fantasia che non hai mai raccontato?
+Chi baceresti in questa stanza?
+Hai mai finto? Quante volte, più o meno?
+Che cosa ti eccita subito?
+Che cosa ti fa passare la voglia all’istante?
+Con quante persone sei stato?
+Qual è stata la tua notte peggiore?
+Qual è stata la tua notte migliore? Senza fare nomi, se preferisci.
+Hai mai tradito? È stato scoperto?
+Hai mai pensato a qualcuno di questa stanza in quel senso?
+Qual è l’ultima foto spinta che hai mandato?
+Luce accesa o spenta, e perché?
+Ti è mai scappato il nome sbagliato?
+Che cosa vorresti che ti chiedessero più spesso a letto?
+Che cosa non faresti mai a letto?
+Quanto è passato dall’ultima volta?
+Com’è stata la tua prima volta, in tre parole?
+Qual è il complimento più bello che hai ricevuto a letto?
+Hai mai avuto una storia segreta? Quanto è durata?
+Quale parte del corpo guardi per prima?
+Ti piace di più comandare o farti guidare?
+Una cosa a tre: sì, no o già fatto?
+Con quale ex rifaresti una notte?
+Qual è il sogno erotico più assurdo che ricordi?
+Qual è la figura peggiore che hai fatto sul più bello?
+Qual è la scusa peggiore che hai usato per andartene il mattino dopo?
+Che voto ti dai a letto, da uno a dieci?`.split('\n'),
+obb:`Leggi ad alta voce il messaggio più bollente che puoi mostrare.
+Bacia sulla guancia, molto lentamente, qualcuno che è d’accordo.
+Sussurra una fantasia all’orecchio di chi hai a destra.
+Balla in modo sensuale per trenta secondi.
+Togliti un accessorio o i calzini come in uno spogliarello.
+Imita il rumore che fai a letto, in versione cinema.
+Fai un massaggio al collo a qualcuno che è d’accordo, per un minuto.
+Guarda negli occhi chi hai di fronte per trenta secondi senza ridere.
+Di’ a ogni persona qual è la cosa più attraente che ha.
+Fai la tua migliore frase da rimorchio a chi sceglie il gruppo.
+Leggi la lista della spesa con la voce più sexy che hai.
+Mangia qualcosa nel modo più provocante possibile.
+Descrivi il tuo bacio perfetto nei dettagli.
+Siediti sulle ginocchia di qualcuno che è d’accordo fino al prossimo turno.
+Mima la tua posizione preferita da solo.
+Fai indovinare al gruppo la tua zona più sensibile.
+Dai un bacio sulla mano a tutti, come in un film.
+Racconta in un minuto il tuo appuntamento più bollente.
+Fai un ballo lento con qualcuno che è d’accordo.
+Ordina le persone nella stanza da chi bacia meglio a chi bacia peggio, secondo te.
+Registra un vocale sensuale e fallo sentire al gruppo, poi cancellalo.
+Bendati e indovina chi ti accarezza la mano.
+Fai una telefonata erotica finta a una pizzeria immaginaria.
+Scegli chi porteresti su un’isola deserta e spiega perché, senza censura.
+Bacia chi vuoi, se vuole anche l’altra persona. Altrimenti offri da bere.`.split('\n')};
+
 const R={l:['Lupo','Di notte scegli con gli altri lupi chi sbranare. Di giorno fai finta di niente.'],v:['Veggente','Ogni notte scopri se una persona è un lupo.'],g:['Guardia','Ogni notte proteggi una persona dai lupi, anche te. Non la stessa per due notti di fila.'],m:['Medium','Ogni notte scopri se la persona mandata al rogo il giorno prima era un lupo.'],c:['Contadino','Non hai poteri. Di giorno ragiona, parla e trova i lupi.']};
 
 const GIOCHI={
@@ -341,7 +482,7 @@ const GIOCHI={
 let M={nomi:[],opz:{},mazzi:{},p:null};
 try{const x=JSON.parse(localStorage.getItem(CHIAVE));if(x&&Array.isArray(x.nomi))M={nomi:x.nomi.filter(o=>o&&typeof o.n==='string'),opz:x.opz||{},mazzi:x.mazzi||{},p:x.p&&GIOCHI[x.p.g]?x.p:null}}catch{}
 const salva=()=>{try{localStorage.setItem(CHIAVE,JSON.stringify(M))}catch{}};
-const O=()=>M.opz={imp:1,cat:'',ind:true,lupi:0,v:true,g:true,m:false,modo:'tel',...M.opz};
+const O=()=>M.opz={sp:false,imp:1,cat:'',ind:true,lupi:0,v:true,g:true,m:false,modo:'tel',...M.opz};
 
 /* ---------- Attrezzi ---------- */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -375,7 +516,7 @@ const css=document.createElement('style');css.textContent=`
 #gio .ga{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#gio .ga>*{grid-column:auto}#gio .ga button{padding-inline:16px;width:auto;min-height:46px}
 #gio .gl{background:var(--card);border-radius:14px;padding:0 16px}#gio .gl>*{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding-block:8px;border-radius:0}#gio .gl>*+*{border-top:1px solid var(--line)}
 #gio .gl label{font-size:16px;color:inherit}#gio .gl select{width:auto;max-width:62%}#gio .gl .st{display:flex;align-items:center;gap:4px}#gio .gl .st button{width:44px;text-align:center;font-size:22px;color:var(--acc)}#gio .gl .st button:disabled{color:var(--dim);opacity:.4}#gio .gl .st b{min-width:20px;text-align:center}
-#gio .sw{flex:none;width:46px;height:28px;border-radius:28px;background:var(--dim);position:relative}#gio .sw::after{content:"";position:absolute;inset:3px auto 3px 3px;width:22px;border-radius:22px;background:#fff;transition:transform .15s}#gio [aria-checked=true] .sw{background:var(--acc)}#gio [aria-checked=true] .sw::after{transform:translateX(18px);background:var(--onacc)}
+:is(#gio,#gio-pagina) .sw{flex:none;width:46px;height:28px;border-radius:28px;background:var(--dim);position:relative}:is(#gio,#gio-pagina) .sw::after{content:"";position:absolute;inset:3px auto 3px 3px;width:22px;border-radius:22px;background:#fff;transition:transform .15s}:is(#gio,#gio-pagina) [aria-checked=true] .sw{background:var(--acc)}:is(#gio,#gio-pagina) [aria-checked=true] .sw::after{transform:translateX(18px);background:var(--onacc)}
 #gio .gp{display:grid;gap:12px}#gio .gp button{background:var(--card);border-radius:14px;padding:22px 18px;font-size:21px;line-height:1.3;font-weight:500;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;overflow-wrap:anywhere}#gio .gp .dim{font-weight:400}
 #gio .gq{background:var(--card);border-radius:14px;padding:24px 18px}#gio .seg{background:var(--card);margin:0}#gio .seg [aria-pressed=true]{background:var(--acc);color:var(--onacc)}
 #gio .tm{font-size:56px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
@@ -399,7 +540,8 @@ document.addEventListener('visibilitychange',()=>{if(!D.open)return;if(document.
 const riga=k=>`<button class="fm" data-g="gioco" data-v="${k}"><span class="row sp"><span><strong>${GIOCHI[k].n}</strong><span class="dim" style="display:block">${GIOCHI[k].d}${GIOCHI[k].min>2?` Da ${GIOCHI[k].min} persone in su.`:''}</span></span>${freccia}</span></button>`;
 const pagina=()=>`<div id="gio-pagina">${M.p&&M.p.f!=='fine'&&GIOCHI[M.p.g].min?`<section><div class="row sp" style="min-height:52px"><span>Partita a ${GIOCHI[M.p.g].n} in corso</span>${T('riprendi','Riprendi','lnk')}</div></section>`:''}
 <section><div class="row hd"><h2 class="g">Con un segreto</h2></div>${riga('imp')}${riga('lup')}</section>
-<section><div class="row hd"><h2 class="g">Si parte subito</h2></div>${['pref','nhm','chi','ov','bom'].map(riga).join('')}</section></div>`;
+<section><div class="row hd"><h2 class="g">Si parte subito</h2></div>${['pref','nhm','chi','ov','bom'].map(riga).join('')}</section>
+<section><button type="button" role="switch" class="row sp" style="width:100%;min-height:56px" aria-checked="${!!O().sp}" data-g="spinte"><span>Domande spinte<span class="dim" style="display:block">Solo tra adulti. Chi non vuole rispondere salta.</span></span><span class="sw"></span></button></section></div>`;
 
 /* ---------- Chi gioca e opzioni ---------- */
 const lupiOk=n=>n<7?1:n<11?2:3,lupiMax=n=>Math.max(1,(n-1)>>1);
@@ -417,8 +559,10 @@ const nuova=g=>{const A=attivi(),n=A.length,o=O();
  if(g==='ov')return{g,f:'tocca',gio:A.map(n=>({n})),i:caso(n)};
  if(g==='bom')return{g,f:'pronti',x:pesca('bom',BOM)};
  return carta({g})};
+// Con le domande spinte accese ne escono circa due su tre
+const scegliT=(k,L)=>O().sp&&caso(3)?pesca('sp-'+k,SPINTE[k]):pesca(k,L);
 const MAZZO={pref:PREF,nhm:NHM,chi:CHI};
-const carta=p=>{p.x=pesca(p.g,MAZZO[p.g]);p.a=p.b=0;return p};
+const carta=p=>{p.x=scegliT(p.g,MAZZO[p.g]);p.a=p.b=0;return p};
 
 /* ---------- Schermate comuni ---------- */
 const vivi=p=>p.gio.map((x,i)=>[x,i]).filter(([x])=>x.v);
@@ -488,6 +632,7 @@ setInterval(()=>{const p=M.p,e=D.open&&p?.f==='giorno'&&D.querySelector('[data-t
 const A={
  gioco(v){if(GIOCHI[v].min){pag=v;err='';if(M.p&&!GIOCHI[M.p.g].min)M.p=null}else{pag=null;M.p=nuova(v);salva()}apri()},
  riprendi(){if(!M.p)return;if(M.p.modo!=='nar')M.p.ap=false;pag=null;apri()},
+ spinte(){const o=O();o.sp=!o.sp;salva();document.querySelector('#gio-pagina [data-g=spinte]')?.setAttribute('aria-checked',o.sp)},
  esci(){D.close()},
  nome(v){const x=M.nomi[v];x.on=!x.on;err='';salva();disegna(true)},
  pulisci(){M.nomi=M.nomi.filter(x=>x.on);salva();disegna(true)},
@@ -511,7 +656,7 @@ const A={
  chiama(){const p=M.p;p.s=null;if(++p.i>=p.ch.length)lupAlba(p);avanti()},
  giorno(){suona();M.p.f='giorno';M.p.t=Date.now()+18e4;avanti()},
  altra(){carta(M.p);avanti()},conta(v){M.p[v]++;salva();disegna(true)},
- ov(v){const p=M.p;p.f='carta';p.q=v;p.x=pesca(v,v==='ver'?VER:OBB);avanti()},
+ ov(v){const p=M.p;p.f='carta';p.q=v;p.x=scegliT(v,v==='ver'?VER:OBB);avanti()},
  turno(){const p=M.p,n=p.gio.length;p.i=(p.i+1+caso(n-1))%n;p.f='tocca';avanti()},
  accendi(){suona();M.p.f='via';avanti();const t=2e4+caso(45e3);miccia(Date.now()+t,t)},
  altrabomba(){M.p.x=pesca('bom',BOM);M.p.f='pronti';avanti()}};
