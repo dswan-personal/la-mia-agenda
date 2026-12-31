@@ -7,6 +7,208 @@ const CHIAVE='mia-agenda-giochi';
 /* ---------- Testi ---------- */
 // Un testo per riga, divisi per gioco e categoria. «Spinte» esce solo se il tasto nella pagina dei giochi è acceso
 const TESTI={
+// domanda da sì o no|rilancio per continuare il discorso
+rif:{
+'Amicizia':`Faresti un anno di carcere al posto del tuo migliore amico?|E se fosse colpevole di qualcosa di grave?
+Diresti a un amico che il suo partner lo tradisce?|E se ti avessero chiesto di stare zitto?
+Perdoneresti un amico che ha parlato male di te?|E se quello che ha detto fosse vero?
+Usciresti con l’ex di un tuo amico?|E se si fossero lasciati da cinque anni?
+Presteresti tutti i tuoi risparmi a un amico in difficoltà?|E se sapessi che forse non te li ridarà?
+Si può restare amici dopo essersi detti cose terribili?|Qual è la frase che non perdoneresti?
+Un amico che senti due volte l’anno è un vero amico?|E uno che vedi tutti i giorni ma non sa niente di te?
+Mentiresti alla polizia per coprire un amico?|Fino a che punto?
+Diresti a un amico che sta sposando la persona sbagliata?|E se te lo chiedesse la sera prima delle nozze?
+È possibile una vera amicizia tra ex?|E il nuovo partner deve accettarla?
+Chiuderesti un’amicizia per le idee politiche?|Quale idea sarebbe troppo per te?
+Lasceresti un partner che non piace a nessuno dei tuoi amici?|E se avessero tutti lo stesso motivo?
+Un amico deve sempre dirti la verità, anche se fa male?|E quando non gliel’hai chiesta?
+Ti è mai capitato di voler bene a un amico più di quanto te ne voglia lui?|Come te ne sei accorto?
+Daresti un rene a un amico?|E a un amico che non senti da dieci anni?
+Se un amico diventasse ricchissimo, il vostro rapporto cambierebbe?|E se il ricco fossi tu?
+È giusto smettere di sentire un amico senza spiegare perché?|A te è mai successo?
+Assumeresti il tuo migliore amico?|E lo licenzieresti, se lavorasse male?
+Si può essere amici di qualcuno di cui non ci si fida?|Che cosa ti fa perdere la fiducia per sempre?
+Hai un amico che oggi non sceglieresti più?|Che cosa vi tiene insieme?
+Le amicizie nate da bambini valgono più delle altre?|O restano solo per abitudine?
+Accetteresti che un amico avesse un altro migliore amico al posto tuo?|Glielo diresti?
+Un segreto di un amico si può raccontare al partner?|E se il partner se ne accorge da solo?
+Rinunceresti a un lavoro all’estero per restare vicino agli amici?|E loro lo farebbero per te?
+Uomini e donne possono essere solo amici?|E se uno dei due in passato ha provato qualcosa?`,
+'Amore e coppia':`Perdoneresti un tradimento?|E se fosse successo una volta sola, anni fa?
+Vorresti sapere di essere stato tradito, se la storia va bene?|E chi dovrebbe dirtelo?
+Un bacio è tradimento?|E un messaggio di troppo?
+Si possono amare due persone insieme?|E dirlo a entrambe sarebbe giusto?
+Lasceresti qualcuno che ami perché non vuole figli?|E se fossi tu a non volerli?
+In coppia è giusto conoscere la password del telefono dell’altro?|E usarla di nascosto?
+La gelosia è una prova d’amore?|Dov’è il limite?
+Si può tornare insieme dopo un tradimento e fidarsi davvero?|Quanto tempo ci vuole?
+Ti sposeresti senza aver mai convissuto?|E convivresti per sempre senza sposarti?
+Lasceresti la tua città per amore?|E se dopo un anno finisse?
+Il primo amore si dimentica?|E se tornasse domani?
+È meglio stare soli che in una coppia tiepida?|Quando capisci che è diventata tiepida?
+Chi guadagna di più deve pagare di più?|E decidere di più?
+Un partner può chiederti di non vedere più una persona?|E se avesse ragione?
+L’amore a distanza può durare?|Quanto resisteresti?
+Diresti al partner una cosa che lo ferirebbe e che non scoprirebbe mai?|Lo faresti per lui o per te?
+Si può amare qualcuno e scegliere lo stesso di lasciarlo?|Ti è mai successo?
+Resteresti con una persona che ha smesso di prendersi cura di sé?|E se stesse attraversando un brutto periodo?
+Esiste la persona giusta?|O diventa giusta con il tempo?
+Dormire in stanze separate è un brutto segno?|E fare vacanze separate?
+Sposeresti qualcuno che la tua famiglia non accetta?|E se dovessi scegliere?
+Il sesso è indispensabile in una relazione?|E se a uno dei due non interessasse più?
+Un ex può venire al tuo matrimonio?|E sedersi al tavolo degli amici?
+Ti innamoreresti di una persona che non ti fa ridere?|Che cosa non può proprio mancare?
+Diresti «ti amo» sapendo che l’altro non può risponderti lo stesso?|È coraggio o egoismo?`,
+'Famiglia':`I genitori hanno sempre fatto del loro meglio?|Anche quando hanno sbagliato?
+Un figlio deve qualcosa ai propri genitori?|E se non sono stati buoni genitori?
+Leggeresti il diario o le chat di tuo figlio?|E se fossi preoccupato per lui?
+Taglieresti i rapporti con un parente?|Che cosa dovrebbe fare per arrivarci?
+Lasceresti il lavoro per assistere un genitore malato?|E per quanti anni?
+È egoista non volere figli?|E volerli a tutti i costi?
+I genitori hanno un figlio preferito?|Nella tua famiglia chi è?
+Faresti crescere tuo figlio come sei cresciuto tu?|Che cosa cambieresti per prima?
+È giusto dividere l’eredità in parti uguali?|Anche se uno solo si è occupato dei genitori?
+Denunceresti un fratello per un reato grave?|E tua madre?
+Diresti a tuo figlio che è stato adottato?|A che età?
+Un genitore può essere amico di suo figlio?|O perde qualcosa?
+La famiglia è quella in cui nasci?|O quella che ti scegli?
+Resteresti in una coppia infelice per i figli?|I figli se ne accorgono?
+Daresti il telefono a un bambino di dieci anni?|E se fosse l’unico in classe a non averlo?
+Vorresti sapere tutto della giovinezza dei tuoi genitori?|Anche le cose peggiori?
+I nonni devono aiutare con i nipoti?|E possono dire di no?
+Uno schiaffo a un figlio può essere giusto?|Tu ne hai presi?
+Hai mai provato vergogna per la tua famiglia?|E oggi la rivedi allo stesso modo?
+Somigli ai tuoi genitori più di quanto vorresti?|In che cosa?
+Manderesti un genitore in una casa di riposo?|E tu ci andresti?
+A trent’anni è normale vivere con i genitori?|Fino a quando?
+Perdoneresti un genitore che ti ha abbandonato, se tornasse?|E se tornasse perché ha bisogno?
+Racconteresti ai tuoi un tuo fallimento?|Che cosa hai paura che dicano?
+Ai pranzi di famiglia si può parlare di tutto?|Quale argomento li rovina sempre?`,
+'Soldi e lavoro':`I soldi fanno la felicità?|Quanti ne servirebbero a te?
+Faresti per sempre un lavoro che odi per tre volte il tuo stipendio?|E per dieci volte?
+Se vincessi dieci milioni, continueresti a lavorare?|Che cosa faresti il secondo anno?
+Restituiresti una borsa con cinquantamila euro?|E se fossero di uno spacciatore?
+È giusto che un calciatore guadagni più di un chirurgo?|Chi dovrebbe deciderlo?
+Diresti ai tuoi amici quanto guadagni?|Perché ci imbarazza così tanto?
+Accetteresti una promozione che spettava a un collega?|E glielo diresti?
+Chi nasce ricco ha dei meriti?|E chi nasce povero e ce la fa?
+Lavorare tanto è un vanto?|O vuol dire che qualcosa non va?
+Denunceresti il tuo capo se facesse qualcosa di illegale?|E se perdessi il posto?
+È giusto lasciare la mancia a chi ti ha servito male?|E non lasciarla a chi è stato gentile?
+Venderesti per un milione il ricordo più bello che hai?|E il più brutto lo regaleresti?
+Con il merito si arriva dove si vuole?|Quanto conta la fortuna?
+Un miliardario è immorale solo perché è miliardario?|E se desse via metà di tutto?
+Useresti una raccomandazione per avere il lavoro dei tuoi sogni?|E se togliessi il posto a uno più bravo?
+Seguire la propria passione è un buon consiglio?|Per tutti?
+Pagheresti qualcuno in nero per risparmiare?|E accetteresti di essere pagato in nero?
+È sbagliato lasciare un lavoro sicuro senza averne un altro?|Tu lo faresti domani?
+Se nessuno lo sapesse mai, evaderesti le tasse?|Che cosa ti fermerebbe?
+Presteresti soldi a un parente senza chiederli indietro?|E poi ci penseresti ogni volta che lo vedi?
+Vorresti che i tuoi figli facessero il tuo lavoro?|E allora perché tu lo fai?
+Il tempo vale più dei soldi?|A quanto venderesti un anno di vita?
+Si può essere ambiziosi e buoni?|Conosci qualcuno che ci riesce?
+Compreresti una cosa sapendo che è stata prodotta sfruttando qualcuno?|Quante ne hai già in casa?
+Accetteresti di guadagnare meno per lavorare quattro giorni?|Che cosa ci faresti con il quinto?`,
+'Giusto o sbagliato':`Ruberesti una medicina per salvare chi ami?|E se così mancasse a un’altra persona?
+È giusto dire una bugia per non ferire qualcuno?|E se la scoprisse?
+Tutti meritano una seconda possibilità?|Anche chi ha fatto del male apposta?
+Sacrificheresti una persona per salvarne cinque?|E se quella persona la conoscessi?
+La vendetta può essere giusta?|Ti ha mai fatto stare meglio?
+Si può separare un artista dalle cose orribili che ha fatto?|Ascolti ancora qualcuno così?
+Chi non fa niente davanti a un’ingiustizia è colpevole?|Quando è stata l’ultima volta che non hai fatto niente?
+È giusto mangiare gli animali?|E se dovessi ucciderli tu?
+Una buona azione fatta per farsi vedere vale lo stesso?|E se aiuta davvero qualcuno?
+Il carcere serve a cambiare le persone?|E allora a che cosa serve?
+Una persona cattiva può cambiare davvero?|Da che cosa lo capiresti?
+Sei responsabile di quello che fai da ubriaco?|Allo stesso modo di quando sei sobrio?
+Diresti la verità sapendo che rovinerà la vita a qualcuno?|E se tacere la rovinasse a te?
+È sbagliato pensare una cosa terribile se non la fai?|Ti è mai capitato di spaventarti di un pensiero?
+Fermeresti uno sconosciuto che tratta male il partner in pubblico?|E se fosse più grosso di te?
+Infrangere una legge ingiusta è giusto?|Chi decide che è ingiusta?
+Un malato grave deve sempre sapere la verità?|E se fosse un tuo genitore e non te l’avesse chiesto?
+È giusto poter scegliere quando morire?|In quali casi?
+Se nessuno potesse mai vederti, ti comporteresti bene lo stesso?|Qual è la prima cosa che faresti?
+Dimenticare è più facile che perdonare?|E chi stai ancora cercando di perdonare?
+È giusto giudicare una persona da quello che scriveva dieci anni fa?|E tu, che cosa cancelleresti?
+Rispetti una persona solo perché è più anziana?|E se dice cose che trovi orribili?
+Le buone intenzioni bastano?|E se il risultato è un disastro?
+Terresti il resto sbagliato in un supermercato?|E in un negozietto di quartiere?
+Esistono persone che non meritano aiuto?|Chi non aiuteresti?`,
+'Il mondo e il futuro':`Metteresti al mondo un figlio oggi, con il mondo com’è?|È mai stato un momento migliore?
+Si stava meglio prima dei telefoni?|Rinunceresti al tuo per un anno?
+I social ci hanno reso più soli?|Che cosa ti hanno dato di buono?
+Vorresti vivere duecento anni?|E se chi ami vivesse solo ottanta?
+Potresti innamorarti di un’intelligenza artificiale?|E se un amico lo facesse, che cosa gli diresti?
+Ti faresti operare da un robot senza un medico accanto?|E se sbagliasse meno di un medico?
+Esiste vita su altri pianeti?|Dovremmo cercarla o restare nascosti?
+Credi che ci sia qualcosa dopo la morte?|Vivresti in modo diverso se ne avessi la certezza?
+Esiste il destino?|E allora le scelte a che cosa servono?
+Il voto di una persona informata dovrebbe valere di più?|Chi stabilisce chi è informato?
+Votare dovrebbe essere obbligatorio?|E chi non sa chi scegliere?
+Rinunceresti alla privacy per vivere in un mondo senza crimini?|Chi controlla chi controlla?
+Andresti su Marte sapendo di non tornare?|Chi ti convincerebbe a restare?
+Le cose che fai tu per l’ambiente contano qualcosa?|E se nessun altro le facesse?
+Una persona sola può cambiare il mondo?|Chi l’ha cambiato, in meglio o in peggio?
+Cancelleresti Internet per sempre, potendo?|Che cosa ti mancherebbe per primo?
+La scuola prepara alla vita?|Quale materia aggiungeresti?
+Un robot che soffre avrebbe dei diritti?|Come capiresti se soffre davvero?
+Vorresti sapere la data in cui finirà il mondo?|Lo diresti agli altri?
+Siamo più liberi dei nostri nonni?|In che cosa lo siamo di meno?
+La storia si ripete sempre?|Che cosa abbiamo imparato davvero?
+Sceglieresti le caratteristiche di tuo figlio prima che nasca?|E solo per evitargli una malattia?
+Si può essere felici senza essere liberi?|E liberi senza essere felici?
+Le coincidenze esistono?|Qual è la più strana che ti è capitata?
+Tra cent’anni qualcuno si ricorderà di noi?|Ti importa?`,
+'Su di te':`Rifaresti tutte le scelte che hai fatto?|Quale cambieresti per prima?
+Il te di dieci anni sarebbe fiero di te?|Che cosa gli diresti?
+Mostri agli altri chi sei davvero?|Chi ti conosce meglio in questa stanza?
+Ti piacerebbe avere te stesso come amico?|E come partner?
+Hai più paura di fallire che di non provarci?|Che cosa non stai provando?
+Ti pesa quello che gli altri pensano di te?|Il giudizio di chi conta di più?
+Hai mai perso qualcuno per orgoglio?|Gli scriveresti stasera?
+Sai chiedere aiuto?|Quando è stata l’ultima volta?
+Stai vivendo la vita che vuoi tu?|O quella che gli altri si aspettano?
+Se oggi fosse l’ultimo giorno, avresti dei rimpianti?|Quale puoi ancora sistemare?
+Sei una brava persona?|Che cosa te lo fa pensare?
+Hai mai finto di stare bene per mesi?|Qualcuno se n’è accorto?
+Ti sei mai perdonato per la cosa peggiore che hai fatto?|Che cosa ti ha aiutato?
+Riusciresti a stare un mese da solo, senza parlare con nessuno?|Che cosa scopriresti?
+Vorresti sapere che cosa dicono di te quando non ci sei?|Che cosa immagini?
+Sei più felice di cinque anni fa?|Che cosa è cambiato?
+Hai un sogno di cui ti vergogni un po’?|Perché non lo dici mai?
+Se potessi togliere un ricordo doloroso, lo faresti?|Saresti ancora la stessa persona?
+Ti accontenti troppo facilmente?|In che cosa non dovresti?
+Hai mai cambiato idea su una cosa importante?|Chi o che cosa ti ha convinto?
+Ti fidi del tuo istinto?|Quando ti ha tradito?
+Ti riconosci nelle foto di qualche anno fa?|Che cosa ti manca di quella persona?
+Hai detto «ti voglio bene» a qualcuno questa settimana?|A chi dovresti dirlo?
+Sei cambiato per piacere a qualcuno?|Ne è valsa la pena?
+C’è una domanda che speri che nessuno ti faccia mai?|Te la senti di dire quale?`,
+'E se succedesse':`Se potessi leggere nel pensiero per un giorno, lo faresti?|Da chi cominceresti?
+Vorresti conoscere il tuo futuro, senza poterlo cambiare?|E se fosse bellissimo?
+Premeresti un pulsante che ti dà un milione, se uno sconosciuto perdesse tutto?|E se non lo sapesse nessuno?
+Tornando indietro a quindici anni con la testa di oggi, rifaresti lo stesso percorso?|Chi non incontreresti più?
+Vivresti in una simulazione perfetta senza sapere che è finta?|E se lo sapessi?
+Se tutti potessero vedere il tuo ultimo mese, ti andrebbe bene?|Quale giorno taglieresti?
+Cambieresti vita con una persona famosa per sempre?|Con chi, e che cosa perderesti?
+Se trovassi una lettera d’amore del tuo partner per un’altra persona, scritta prima di te, la leggeresti?|E poi glielo diresti?
+Se il tuo cane potesse parlare, saresti tranquillo?|Che cosa racconterebbe?
+Se potessi far innamorare di te chiunque, lo faresti?|Sarebbe amore vero?
+Passeresti una notte da solo in una casa abbandonata per diecimila euro?|E per mille?
+Salveresti il tuo gatto prima di un quadro famosissimo?|E prima di una persona che non sopporti?
+Se restassi l’ultima persona sulla Terra, continueresti a vivere come adesso?|Quale sarebbe la prima cosa che smetteresti di fare?
+Se avessi la certezza di non essere scoperto, faresti qualcosa di illegale?|Che cosa?
+Prenderesti una pillola che toglie per sempre la tristezza?|Che cosa perderesti insieme?
+Accetteresti di rivivere tutta la tua vita identica, dall’inizio?|Quale anno sarebbe il più duro?
+Se domani perdessi tutto, sapresti chi chiamare per primo?|E lui chiamerebbe te?
+Daresti cinque anni della tua vita a una persona cara?|A chi, senza pensarci?
+Se potessi parlare un’ora con chi non c’è più, sceglieresti subito chi?|Qual è la prima cosa che gli diresti?
+Accetteresti di diventare famosissimo per una cosa ridicola?|E se ti rendesse ricco?
+Se i sogni si potessero registrare, li faresti vedere a qualcuno?|Quale non mostreresti mai?
+Se tutti dicessero solo la verità per un giorno, il mondo reggerebbe?|Quale frase ti farebbe più paura?
+Se potessi eliminare una sola invenzione, lo faresti?|Quale?
+Su una nave che affonda, cederesti il tuo posto a uno sconosciuto?|E se fosse molto più giovane di te?
+Se questa serata si ripetesse all’infinito, ti andrebbe bene?|Che cosa cambieresti?`},
 pref:{
 'Assurde':`Poter volare, ma solo a un metro da terra|Essere invisibile, ma solo quando nessuno ti guarda
 Cantare ogni volta che parli|Ballare ogni volta che cammini
@@ -976,7 +1178,7 @@ Frasi da capo ufficio
 Cose che si trovano sotto il divano
 Cose che fanno arrabbiare in macchina
 Bugie che dicono tutti`}};
-for(const k in TESTI)for(const c in TESTI[k])TESTI[k][c]=TESTI[k][c].split('\n').map(x=>k==='pref'?x.split('|'):x);
+for(const k in TESTI)for(const c in TESTI[k])TESTI[k][c]=TESTI[k][c].split('\n').map(x=>k==='pref'||k==='rif'?x.split('|'):x);
 // Impostore: parola|indizio. L'indizio lo vede solo l'impostore: deve aiutare a bluffare senza far indovinare subito
 const PAROLE=`Titanic|Ghiaccio
 Avatar|Blu
@@ -1548,6 +1750,7 @@ const R={l:['Lupo','Di notte scegli con gli altri lupi chi sbranare. Di giorno f
 const GIOCHI={
  imp:{n:'L’impostore',d:'Tutti hanno la stessa parola, tranne uno.',min:3,r:'A turno ognuno dice una sola parola legata a quella segreta. L’impostore non la conosce e deve bluffare. Poi si vota.'},
  lup:{n:'Lupus in fabula',d:'I lupi si nascondono nel villaggio.',min:5,r:'Di notte i lupi sbranano qualcuno, di giorno il villaggio discute e manda al rogo un sospetto. Vince il villaggio se elimina tutti i lupi, vincono i lupi se diventano tanti quanti gli altri.'},
+ rif:{n:'Sì o no?',d:'Domande che fanno riflettere e discutere.',r:'Ognuno vota sì o no, poi se ne parla. Se il discorso si spegne, toccate Rilancia.'},
  pref:{n:'Preferiresti',d:'Due scelte, una sola risposta.',r:'Ognuno sceglie. Chi è in minoranza si deve spiegare.'},
  nhm:{n:'Non ho mai',d:'Chi l’ha fatto lo ammette.',r:'Si legge la frase. Chi l’ha fatto alza la mano.'},
  chi:{n:'Chi è più probabile che…',d:'Al tre si indica qualcuno.',r:'Si legge la domanda e al tre tutti indicano una persona.'},
@@ -1558,7 +1761,7 @@ const GIOCHI={
 let M={nomi:[],opz:{},mazzi:{},p:null};
 try{const x=JSON.parse(localStorage.getItem(CHIAVE));if(x&&Array.isArray(x.nomi))M={nomi:x.nomi.filter(o=>o&&typeof o.n==='string'),opz:x.opz||{},mazzi:Object.fromEntries(Object.entries(x.mazzi||{}).filter(([k])=>k.includes('/'))),p:x.p&&GIOCHI[x.p.g]?x.p:null}}catch{}
 const salva=()=>{try{localStorage.setItem(CHIAVE,JSON.stringify(M))}catch{}};
-const O=()=>M.opz={sp:false,no:{},imp:1,cat:'',ind:true,lupi:0,v:true,g:true,m:false,modo:'tel',...M.opz};
+const O=()=>M.opz={sp:false,tema:'',no:{},imp:1,cat:'',ind:true,lupi:0,v:true,g:true,m:false,modo:'tel',...M.opz};
 
 /* ---------- Attrezzi ---------- */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1567,8 +1770,8 @@ const mescola=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=caso(i+1);[a[i]
 // Pesca senza ripetere finché il mazzo non è finito
 const pesca=(k,L)=>{let m=M.mazzi[k];if(!m||m.n!==L.length||!m.l.length){const u=m?.u;m=M.mazzi[k]={n:L.length,l:mescola(L.map((_,i)=>i))};if(m.l.at(-1)===u)m.l.reverse()}m.u=m.l.pop();return L[m.u]};
 // Categorie di un gioco: si ricordano quelle tolte, così le nuove partono accese
-const MZ={pref:['pref'],nhm:['nhm'],chi:['chi'],ov:['ver','obb'],bom:['bom']};
-const tutte=k=>Object.keys(TESTI[k]).filter(c=>c!=='Spinte'||O().sp),accese=k=>tutte(k).filter(c=>!O().no[k]?.includes(c));
+const MZ={rif:['rif'],pref:['pref'],nhm:['nhm'],chi:['chi'],ov:['ver','obb'],bom:['bom']};
+const tutte=k=>Object.keys(TESTI[k]).filter(c=>c!=='Spinte'||O().sp),accese=k=>k==='rif'&&TESTI.rif[O().tema]?[O().tema]:tutte(k).filter(c=>!O().no[k]?.includes(c));
 const resto=(k,c)=>{const m=M.mazzi[k+'/'+c],n=TESTI[k][c].length;return m&&m.n===n?m.l.length:n};
 // Pesca tra le categorie accese, in proporzione a quanto resta. Finite tutte, si ricomincia
 const pescaC=k=>{let A=accese(k);if(!A.length)A=tutte(k);if(!A.some(c=>resto(k,c)))for(const c of A)delete M.mazzi[k+'/'+c];
@@ -1602,6 +1805,8 @@ const css=document.createElement('style');css.textContent=`
 #gio .gl label{font-size:16px;color:inherit}#gio .gl select{width:auto;max-width:62%}#gio .gl .st{display:flex;align-items:center;gap:4px}#gio .gl .st button{width:44px;text-align:center;font-size:22px;color:var(--acc)}#gio .gl .st button:disabled{color:var(--dim);opacity:.4}#gio .gl .st b{min-width:20px;text-align:center}
 :is(#gio,#gio-pagina) .sw{flex:none;width:46px;height:28px;border-radius:28px;background:var(--dim);position:relative}:is(#gio,#gio-pagina) .sw::after{content:"";position:absolute;inset:3px auto 3px 3px;width:22px;border-radius:22px;background:#fff;transition:transform .15s}:is(#gio,#gio-pagina) [aria-checked=true] .sw{background:var(--acc)}:is(#gio,#gio-pagina) [aria-checked=true] .sw::after{transform:translateX(18px);background:var(--onacc)}
 #gio .gp{display:grid;gap:12px}#gio .gp button{background:var(--card);border-radius:14px;padding:22px 18px;font-size:21px;line-height:1.3;font-weight:500;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;overflow-wrap:anywhere}#gio .gp .dim{font-weight:400}
+section+#gio-pagina{margin-top:12px}
+#gio .sn{grid-template-columns:1fr 1fr}#gio .sn button{min-height:88px;font-weight:600}
 #gio .gq{background:var(--card);border-radius:14px;padding:24px 18px}#gio .seg{background:var(--card);margin:0}#gio .seg [aria-pressed=true]{background:var(--acc);color:var(--onacc)}
 #gio .cs{flex:1 1 auto;min-height:280px;position:relative;overflow:hidden;border-radius:18px;background:#fff;color:#152023}
 #gio .cp{position:absolute;inset:auto 0 0;height:66%;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px 20px;text-align:center}#gio .cp b{font-size:32px;line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere}#gio .cp span{color:#5a686b}
@@ -1628,7 +1833,7 @@ document.addEventListener('visibilitychange',()=>{if(!D.open)return;if(document.
 const riga=k=>`<button class="fm" data-g="gioco" data-v="${k}"><span class="row sp"><span><strong>${GIOCHI[k].n}</strong><span class="dim" style="display:block">${GIOCHI[k].d}${GIOCHI[k].min>2?` Da ${GIOCHI[k].min} persone in su.`:''}</span></span>${freccia}</span></button>`;
 const pagina=()=>`<div id="gio-pagina">${M.p&&M.p.f!=='fine'&&GIOCHI[M.p.g].min?`<section><div class="row sp" style="min-height:52px"><span>Partita a ${GIOCHI[M.p.g].n} in corso</span>${T('riprendi','Riprendi','lnk')}</div></section>`:''}
 <section><div class="row hd"><h2 class="g">Con un segreto</h2></div>${riga('imp')}${riga('lup')}</section>
-<section><div class="row hd"><h2 class="g">Si parte subito</h2></div>${['pref','nhm','chi','ov','bom'].map(riga).join('')}</section>
+<section><div class="row hd"><h2 class="g">Si parte subito</h2></div>${['rif','pref','nhm','chi','ov','bom'].map(riga).join('')}</section>
 <section><div class="row hd"><h2 class="g">Impostazioni</h2></div><button type="button" role="switch" class="row sp" style="width:100%;min-height:56px;padding-block:10px;border-top:1px solid var(--line);border-radius:0" aria-checked="${!!O().sp}" data-g="spinte"><span>Domande spinte<span class="dim" style="display:block">Solo tra adulti. Chi non vuole rispondere salta.</span></span><span class="sw"></span></button></section></div>`;
 
 /* ---------- Chi gioca e opzioni ---------- */
@@ -1638,6 +1843,7 @@ const passo=(k,t,v,mx)=>`<div><span>${t}</span><span class="st">${T('meno','−'
 const nLupi=n=>Math.min(O().lupi||lupiOk(n),lupiMax(n)),nImp=n=>Math.min(O().imp,lupiMax(n));
 function prepara(){const g=pag,G=GIOCHI[g],o=O(),A=attivi(),n=A.length,off=M.nomi.length-n,manca=(G.min||0)-n,K=MZ[g]||[];
  const cat=K.map(k=>`<h3>${{ver:'Verità',obb:'Obblighi'}[k]||'Categorie'}</h3><div class="gn">${tutte(k).map(c=>T('cat',`${c} <span class="gk">${TESTI[k][c].length}</span>`,'',`data-v="${k}/${c}" aria-pressed="${accese(k).includes(c)}"`)).join('')}</div>`).join(''),vuota=K.some(k=>!accese(k).length);
+ if(g==='rif'){const R=(v,t,k)=>`<button type="button" data-g="tema" data-v="${v}"><span>${t}</span><span class="end"><span class="dim">${k}</span>${freccia}</span></button>`,N=tutte('rif');return{t:'Di cosa si parla?',c:`<p class="dim">${G.r}</p><div class="gl">${R('','<b>Tutte miste</b>',N.reduce((s,c)=>s+TESTI.rif[c].length,0))}${N.map(c=>R(c,c,TESTI.rif[c].length)).join('')}</div>`}}
  if(!G.min)return{t:'Di cosa si parla?',c:`<p class="dim">${G.r}</p>${cat}<p class="dim">Tocca una categoria per toglierla o rimetterla.</p>`,f:ok('inizia',vuota?'Scegli una categoria':'Inizia',vuota?'disabled':'')};
  const op=g==='imp'?`<h3>Regole</h3><div class="gl">${passo('imp','Impostori',nImp(n),lupiMax(n))}${inter('ind','Aiuta l’impostore','Gli dà un indizio, ma non troppo facile')}</div>`:
  g==='lup'?`<h3>Chi conduce la notte?</h3><div class="seg">${[['tel','Il telefono'],['nar','Uno di noi']].map(([k,t])=>T('modo',t,'',`data-v="${k}" aria-pressed="${o.modo===k}"`)).join('')}</div><p class="dim">${o.modo==='tel'?'Giocate tutti: di notte il telefono fa il giro e ognuno sceglie in segreto.':'Il narratore tiene il telefono e legge ad alta voce. Non metterlo nell’elenco dei giocatori.'}</p><h3>Ruoli</h3><div class="gl">${passo('lupi','Lupi',nLupi(n),lupiMax(n))}${inter('v','Veggente','Scopre chi è un lupo')}${inter('g','Guardia','Protegge una persona ogni notte')}${inter('m','Medium','Scopre se chi è andato al rogo era un lupo')}</div>`:cat;
@@ -1650,9 +1856,9 @@ const nuova=g=>{const A=attivi(),n=A.length,o=O();
  if(g==='bom')return{g,f:'pronti',...pescaC('bom')};
  return carta({g})};
 const conta=k=>{const A=accese(k),n=A.reduce((s,c)=>s+TESTI[k][c].length,0);return[Math.max(1,n-A.reduce((s,c)=>s+resto(k,c),0)),n]};
-const carta=p=>{Object.assign(p,pescaC(p.g));p.a=p.b=0;p.num=conta(p.g);return p};
+const carta=p=>{Object.assign(p,pescaC(p.g));p.a=p.b=0;p.ril=false;p.num=conta(p.g);return p};
 // Domande già viste in questa partita, con i loro voti: prima = quelle dietro, dopo = quelle davanti se si è tornati indietro
-const foto=p=>({x:p.x,c:p.c,a:p.a,b:p.b,num:p.num});
+const foto=p=>({x:p.x,c:p.c,a:p.a,b:p.b,ril:p.ril,num:p.num});
 
 /* ---------- Schermate comuni ---------- */
 const vivi=p=>p.gio.map((x,i)=>[x,i]).filter(([x])=>x.v);
@@ -1693,6 +1899,8 @@ lup(p){const G=p.gio,tel=p.modo==='tel',V=vivi(p);
  if(p.f==='esito')return{t:p.rogo==null?'Nessuno va al rogo':`${esc(G[p.rogo].n)} va al rogo`,c:`<p class="big">${p.rogo==null?'I lupi ringraziano.':'Esce dal gioco senza dire che ruolo aveva.'} La partita continua.</p>`,f:ok('sera','Cala la notte'),m:true};
  return{t:p.vince==='l'?(G.filter(x=>x.r==='l').length>1?'Vincono i lupi':'Vince il lupo'):'Vince il villaggio',c:`<p>${p.ultimo}</p><div class="gl">${G.map(x=>`<div><span>${esc(x.n)}</span><b${x.r==='l'?' class="red"':''}>${R[x.r][0]}</b></div>`).join('')}</div>`,f:ancora}},
 
+rif(p){const v=(k,t)=>T('conta',`<span>${t}</span><span class="dim">${p[k]} ${p[k]===1?'voto':'voti'}</span>`,'',`data-v="${k}"`),n=p.a+p.b;
+ return{c:`${occhio('rif',p)}<h2 id="gio-t" tabindex="-1" class="gq">${esc(p.x[0])}</h2><div class="gp sn">${v('a','Sì')}${v('b','No')}</div>${p.ril?`<p class="big" role="status">${esc(p.x[1])}</p>`:`<div>${T('rilancia','Rilancia','lnk')}</div>`}<p class="dim">${n<2?'Toccate una risposta per ogni voto.':p.a===p.b?'Pari: ognuno convinca l’altra metà.':p.a&&p.b?`In minoranza c’è chi ha detto ${p.a<p.b?'sì':'no'}: parla per primo.`:'Tutti d’accordo: qualcuno provi a difendere l’altra risposta.'}</p>`,f:avantiIndietro(p),m:true}},
 pref(p){const n=p.a+p.b,q=(k,t)=>T('conta',`<span>${esc(t)}</span><span class="dim">${n?`${p[k]} ${p[k]===1?'voto':'voti'}`:''}</span>`,'',`data-v="${k}"`);
  return{t:'Preferiresti…',c:`${occhio('pref',p)}<div class="gp">${q('a',p.x[0])}${q('b',p.x[1])}</div><p class="dim">Toccate una risposta per ogni voto. Chi è in minoranza si deve spiegare.</p>`,f:avantiIndietro(p),m:true}},
 nhm(p){return{t:'Non ho mai…',c:`${occhio('nhm',p)}<p class="big gq">${esc(p.x)}</p><p class="dim">Chi invece l’ha fatto alza la mano. Il gruppo può chiedere i dettagli.</p>`,f:avantiIndietro(p),m:true}},
@@ -1748,6 +1956,7 @@ const A={
  scegli(){const p=M.p;if(p.s==null)return;p.az[p.modo==='tel'?vivi(p)[p.i][1]:p.ch[p.i]]=p.s;p.s=null;avanti()},
  chiama(){const p=M.p;p.s=null;if(++p.i>=p.ch.length)lupAlba(p);avanti()},
  giorno(){suona();M.p.f='giorno';M.p.t=Date.now()+18e4;avanti()},
+ tema(v){O().tema=v;pag=null;M.p=nuova('rif');avanti()},rilancia(){M.p.ril=true;salva();disegna(true)},
  altra(){const p=M.p;p.prima=[...(p.prima||[]),foto(p)].slice(-100);if(p.dopo?.length)Object.assign(p,p.dopo.pop());else carta(p);avanti()},
  indietro(){const p=M.p;if(!p.prima?.length)return;(p.dopo??=[]).push(foto(p));Object.assign(p,p.prima.pop());avanti()},conta(v){M.p[v]++;salva();disegna(true)},
  ov(v){const p=M.p;p.f='carta';p.q=v;Object.assign(p,pescaC(v));avanti()},
