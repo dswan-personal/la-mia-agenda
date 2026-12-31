@@ -1859,7 +1859,7 @@ const GIOCHI={
 
 /* ---------- Memoria ---------- */
 let M={nomi:[],opz:{},mazzi:{},p:null};
-try{const x=JSON.parse(localStorage.getItem(CHIAVE));if(x&&Array.isArray(x.nomi))M={nomi:x.nomi.filter(o=>o&&typeof o.n==='string'),opz:x.opz||{},mazzi:Object.fromEntries(Object.entries(x.mazzi||{}).filter(([k])=>k.includes('/'))),p:x.p&&GIOCHI[x.p.g]?x.p:null}}catch{}
+try{const x=JSON.parse(localStorage.getItem(CHIAVE));if(x&&Array.isArray(x.nomi))M={...(x.mie?{mie:x.mie}:{}),nomi:x.nomi.filter(o=>o&&typeof o.n==='string'),opz:x.opz||{},mazzi:Object.fromEntries(Object.entries(x.mazzi||{}).filter(([k])=>k.includes('/'))),p:x.p&&GIOCHI[x.p.g]?x.p:null}}catch{}
 const salva=()=>{try{localStorage.setItem(CHIAVE,JSON.stringify(M))}catch{}};
 const O=()=>M.opz={sp:false,tema:'',no:{},imp:1,cat:'',ind:true,lupi:0,v:true,g:true,m:false,modo:'tel',...M.opz};
 
@@ -1869,13 +1869,22 @@ const caso=n=>Math.random()*n|0;
 const mescola=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=caso(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 // Pesca senza ripetere finché il mazzo non è finito
 const pesca=(k,L)=>{let m=M.mazzi[k];if(!m||m.n!==L.length||!m.l.length){const u=m?.u;m=M.mazzi[k]={n:L.length,l:mescola(L.map((_,i)=>i))};if(m.l.at(-1)===u)m.l.reverse()}m.u=m.l.pop();return L[m.u]};
+// Domande scritte da chi usa l'app: {gioco: [[testo, secondo testo]]}. Stanno nei dati dell'agenda, così finiscono nel backup.
+// index.html le collega con Giochi.collega; senza collegamento restano nella memoria dei giochi
+const NOS='Le nostre';
+let deposito={leggi:()=>M.mie||{},scrivi:o=>{M.mie=o;salva()}};
+const mie=k=>(deposito.leggi()?.[k]||[]).filter(q=>q[0]&&(k!=='pref'||q[1]));
+const mieScrivi=(k,L)=>{deposito.scrivi({...deposito.leggi(),[k]:L});delete M.mazzi[k+'/'+NOS];salva()};
+const testi=(k,c)=>c!==NOS?TESTI[k]?.[c]||[]:mie(k).map(q=>k==='pref'||k==='rif'||k==='imp'?q:q[0]);
 // Categorie di un gioco: si ricordano quelle tolte, così le nuove partono accese
 const MZ={rif:['rif'],pref:['pref'],nhm:['nhm'],chi:['chi'],ov:['ver','obb'],bom:['bom']};
-const tutte=k=>Object.keys(TESTI[k]).filter(c=>c!=='Spinte'||O().sp),accese=k=>k==='rif'&&TESTI.rif[O().tema]?[O().tema]:tutte(k).filter(c=>!O().no[k]?.includes(c));
-const resto=(k,c)=>{const m=M.mazzi[k+'/'+c],n=TESTI[k][c].length;return m&&m.n===n?m.l.length:n};
+const tutte=k=>[...(mie(k).length?[NOS]:[]),...Object.keys(TESTI[k]).filter(c=>c!=='Spinte'||O().sp)],accese=k=>k==='rif'&&testi('rif',O().tema).length?[O().tema]:tutte(k).filter(c=>!O().no[k]?.includes(c));
+const resto=(k,c)=>{const m=M.mazzi[k+'/'+c],n=testi(k,c).length;return m&&m.n===n?m.l.length:n};
 // Pesca tra le categorie accese, in proporzione a quanto resta. Finite tutte, si ricomincia
 const pescaC=k=>{let A=accese(k);if(!A.length)A=tutte(k);if(!A.some(c=>resto(k,c)))for(const c of A)delete M.mazzi[k+'/'+c];
- let x=caso(A.reduce((s,c)=>s+resto(k,c),0));const c=A.find(c=>(x-=resto(k,c))<0);return{x:pesca(k+'/'+c,TESTI[k][c]),c}};
+ // Le nostre sono poche: una volta su quattro si pesca da lì, finché ce ne sono
+ let x=caso(A.reduce((s,c)=>s+resto(k,c),0));const c=A.includes(NOS)&&resto(k,NOS)&&!caso(4)?NOS:A.find(c=>(x-=resto(k,c))<0);return{x:pesca(k+'/'+c,testi(k,c)),c}};
+const pescaP=()=>{const n=testi('imp',NOS),sole=O().sole&&n.length;return sole||n.length&&resto('imp',NOS)&&!caso(4)?pesca('imp/'+NOS,n):pesca('imp/tutte',PAROLE)};
 const T=(a,t,c='',x='')=>`<button type="button" data-g="${a}" class="${c}" ${x}>${t}</button>`;
 const ok=(a,t,x='')=>T(a,t,'ok',x),sec=(a,t,x='')=>T(a,t,'gsec',x);
 const freccia='<svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
@@ -1906,6 +1915,7 @@ const css=document.createElement('style');css.textContent=`
 :is(#gio,#gio-pagina) .sw{flex:none;width:46px;height:28px;border-radius:28px;background:var(--dim);position:relative}:is(#gio,#gio-pagina) .sw::after{content:"";position:absolute;inset:3px auto 3px 3px;width:22px;border-radius:22px;background:#fff;transition:transform .15s}:is(#gio,#gio-pagina) [aria-checked=true] .sw{background:var(--acc)}:is(#gio,#gio-pagina) [aria-checked=true] .sw::after{transform:translateX(18px);background:var(--onacc)}
 #gio .gp{display:grid;gap:12px}#gio .gp button{background:var(--card);border-radius:14px;padding:22px 18px;font-size:21px;line-height:1.3;font-weight:500;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;overflow-wrap:anywhere}#gio .gp .dim{font-weight:400}
 section+#gio-pagina{margin-top:12px}
+#gio .gmf{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}#gio .gm{display:grid;gap:6px;font-size:15px;color:var(--ink)}#gio .gl .lnk{flex:none}#gio .gl>div>span{overflow-wrap:anywhere}
 #gio .sn{grid-template-columns:1fr 1fr}#gio .sn button{min-height:88px;font-weight:600}
 #gio .gq{background:var(--card);border-radius:14px;padding:24px 18px}#gio .seg{background:var(--card);margin:0}#gio .seg [aria-pressed=true]{background:var(--acc);color:var(--onacc)}
 #gio .cs{flex:1 1 auto;min-height:280px;position:relative;overflow:hidden;border-radius:18px;background:#fff;color:#152023}
@@ -1926,7 +1936,7 @@ const disegna=fermo=>{if(pag)mostra(prepara(),fermo);else if(M.p)mostra(S[M.p.g]
 const avanti=()=>{salva();disegna()};
 const sveglio=async()=>{try{if(D.open&&!document.hidden)veglia=await navigator.wakeLock?.request('screen')}catch{}};
 const apri=()=>{if(!D.open)D.showModal();sveglio();disegna()};
-D.addEventListener('close',()=>{ferma();veglia?.release?.().catch(()=>{});veglia=null;pag=null;salva();const h=document.getElementById('gio-pagina');if(h)h.outerHTML=pagina()});
+D.addEventListener('close',()=>{ferma();veglia?.release?.().catch(()=>{});veglia=null;pag=null;scr='';tolta=null;err='';salva();const h=document.getElementById('gio-pagina');if(h)h.outerHTML=pagina()});
 document.addEventListener('visibilitychange',()=>{if(!D.open)return;if(document.hidden){if(M.p?.g==='bom'&&M.p.f==='via'){ferma();M.p.f='pronti';avanti()}}else sveglio()});
 
 /* ---------- Pagina dei giochi ---------- */
@@ -1941,21 +1951,38 @@ const lupiOk=n=>n<7?1:n<11?2:3,lupiMax=n=>Math.max(1,(n-1)>>1);
 const inter=(k,t,d='')=>`<button type="button" role="switch" aria-checked="${!!O()[k]}" data-g="opz" data-v="${k}"><span>${t}${d?`<span class="dim" style="display:block">${d}</span>`:''}</span><span class="sw"></span></button>`;
 const passo=(k,t,v,mx)=>`<div><span>${t}</span><span class="st">${T('meno','−','',`data-v="${k}" aria-label="Meno" ${v<=1?'disabled':''}`)}<b>${v}</b>${T('piu','+','',`data-v="${k}" aria-label="Più" ${v>=mx?'disabled':''}`)}</span></div>`;
 const nLupi=n=>Math.min(O().lupi||lupiOk(n),lupiMax(n)),nImp=n=>Math.min(O().imp,lupiMax(n));
-function prepara(){const g=pag,G=GIOCHI[g],o=O(),A=attivi(),n=A.length,off=M.nomi.length-n,manca=(G.min||0)-n,K=MZ[g]||[];
- const cat=K.map(k=>`<h3>${{ver:'Verità',obb:'Obblighi'}[k]||'Categorie'}</h3><div class="gn">${tutte(k).map(c=>T('cat',`${c} <span class="gk">${TESTI[k][c].length}</span>`,'',`data-v="${k}/${c}" aria-pressed="${accese(k).includes(c)}"`)).join('')}</div>`).join(''),vuota=K.some(k=>!accese(k).length);
- if(g==='rif'){const R=(v,t,k)=>`<button type="button" data-g="tema" data-v="${v}"><span>${t}</span><span class="end"><span class="dim">${k}</span>${freccia}</span></button>`,N=tutte('rif');return{t:'Di cosa si parla?',c:`<p class="dim">${G.r}</p><div class="gl">${R('','<b>Tutte miste</b>',N.reduce((s,c)=>s+TESTI.rif[c].length,0))}${N.map(c=>R(c,c,TESTI.rif[c].length)).join('')}</div>`}}
- if(!G.min)return{t:'Di cosa si parla?',c:`<p class="dim">${G.r}</p>${cat}<p class="dim">Tocca una categoria per toglierla o rimetterla.</p>`,f:ok('inizia',vuota?'Scegli una categoria':'Inizia',vuota?'disabled':'')};
+const MIE={
+ rif:{v:'Aggiungi le vostre domande',t:'Le vostre domande',a:['La domanda, da sì o no','Presteresti la macchina a chiunque qui dentro?',160],b:['Rilancio, se vuoi','E se te la riportasse graffiata?',160]},
+ pref:{v:'Aggiungi le vostre domande',t:'Le vostre domande',a:['Preferiresti…','Cucinare per tutti',110],b:['Oppure…','Lavare i piatti di tutti',110,1]},
+ nhm:{v:'Aggiungi le vostre frasi',t:'Le vostre frasi',a:['Non ho mai…','perso le chiavi in vacanza',140]},
+ chi:{v:'Aggiungi le vostre domande',t:'Le vostre domande',a:['Chi è più probabile che…','arrivi per ultimo',140]},
+ ver:{v:'Aggiungi le vostre verità',t:'Le vostre verità',a:['La domanda','Qual è la tua scusa preferita?',160]},
+ obb:{v:'Aggiungi i vostri obblighi',t:'I vostri obblighi',a:['La prova','Fai un brindisi in rima.',160]},
+ bom:{v:'Aggiungi i vostri temi',t:'I vostri temi',a:['Il tema','Posti dove siamo stati insieme',90]},
+ imp:{v:'Aggiungi le vostre parole',t:'Le vostre parole',a:['La parola segreta','Il bar sotto casa',40],b:['Indizio per l’impostore, se vuoi','Colazione',40]}};
+let scr='',tolta=null;
+function mieS(){const m=MIE[scr],L=mie(scr),campo=(i,[l,p,mx])=>`<label class="gm">${l}<input id="gio-q${i}" placeholder="${p}" maxlength="${mx}" autocomplete="off" enterkeyhint="${m.b&&!i?'next':'done'}"></label>`;
+ return{t:m.t,c:`<form class="gmf" data-f="mie">${campo(0,m.a)}${m.b?campo(1,m.b):''}<p class="red" role="alert" ${err?'':'hidden'}>${esc(err)}</p><button class="gsec">Aggiungi</button></form>${scr==='imp'?'<p class="dim">Chi scrive le parole poi le conosce: scrivetene tante, un po’ per uno.</p>':''}${tolta?`<p role="status">Tolta. ${T('rimetti','Rimettila','lnk')}</p>`:''}${L.length?`<div class="gl">${L.map((q,i)=>`<div><span>${esc(q[0])}${q[1]?`<span class="dim" style="display:block">${scr==='pref'?'oppure: ':''}${esc(q[1])}</span>`:''}</span>${T('togli','Togli','lnk',`data-v="${i}" aria-label="Togli: ${esc(q[0])}"`)}</div>`).join('')}</div>`:'<p class="dim">Non ce ne sono ancora. Restano salvate nell’app e finiscono nel backup.</p>'}`,f:ok('fatto','Fatto')}}
+const aggiungiMia=()=>{const m=MIE[scr],v=[0,1].map(i=>(D.querySelector('#gio-q'+i)?.value||'').trim().replace(/\s+/g,' ')),L=mie(scr);let i=0;tolta=null;
+ if(scr==='nhm')v[0]=v[0].replace(/^non ho mai\s*(…|\.{3})?\s*/i,'');if(scr==='chi')v[0]=v[0].replace(/^chi è più probabile che\s*(…|\.{3})?\s*/i,'').replace(/\s*\?+$/,'');
+ if(!v[0])err='Scrivi qualcosa prima di aggiungere.';else if(m.b?.[3]&&!v[1]){err='Serve anche la seconda scelta.';i=1}else if(L.some(q=>q[0].toLowerCase()===v[0].toLowerCase()&&(scr!=='pref'||q[1].toLowerCase()===v[1].toLowerCase())))err='Questa c’è già.';else err='';
+ if(!err)mieScrivi(scr,[v[1]?v:[v[0]],...L]);disegna(true);if(err)v.forEach((x,j)=>{const e=D.querySelector('#gio-q'+j);if(e)e.value=x});D.querySelector('#gio-q'+i)?.focus()};
+function prepara(){if(scr)return mieS();const g=pag,G=GIOCHI[g],o=O(),A=attivi(),n=A.length,off=M.nomi.length-n,manca=(G.min||0)-n,K=MZ[g]||[];
+ const mio=k=>`<div class="gl"><button type="button" data-g="mie" data-v="${k}"><span>${MIE[k].v}</span><span class="end"><span class="dim">${mie(k).length||''}</span>${freccia}</span></button>${k==='imp'&&mie('imp').length?inter('sole','Solo le nostre parole'):''}</div>`,nos=g==='lup'?'':g==='ov'?mio('ver')+mio('obb'):mio(g);
+ const cat=K.map(k=>`<h3>${{ver:'Verità',obb:'Obblighi'}[k]||'Categorie'}</h3><div class="gn">${tutte(k).map(c=>T('cat',`${c} <span class="gk">${testi(k,c).length}</span>`,'',`data-v="${k}/${c}" aria-pressed="${accese(k).includes(c)}"`)).join('')}</div>`).join(''),vuota=K.some(k=>!accese(k).length);
+ if(g==='rif'){const R=(v,t,k)=>`<button type="button" data-g="tema" data-v="${v}"><span>${t}</span><span class="end"><span class="dim">${k}</span>${freccia}</span></button>`,N=tutte('rif');return{t:'Di cosa si parla?',c:`<p class="dim">${G.r}</p><div class="gl">${R('','<b>Tutte miste</b>',N.reduce((s,c)=>s+testi('rif',c).length,0))}${N.map(c=>R(c,c,testi('rif',c).length)).join('')}</div>${nos}`}}
+ if(!G.min)return{t:'Di cosa si parla?',c:`<p class="dim">${G.r}</p>${cat}<p class="dim">Tocca una categoria per toglierla o rimetterla.</p>${nos}`,f:ok('inizia',vuota?'Scegli una categoria':'Inizia',vuota?'disabled':'')};
  const op=g==='imp'?`<h3>Regole</h3><div class="gl">${passo('imp','Impostori',nImp(n),lupiMax(n))}${inter('ind','Aiuta l’impostore','Gli dà un indizio, ma non troppo facile')}</div>`:
  g==='lup'?`<h3>Chi conduce la notte?</h3><div class="seg">${[['tel','Il telefono'],['nar','Uno di noi']].map(([k,t])=>T('modo',t,'',`data-v="${k}" aria-pressed="${o.modo===k}"`)).join('')}</div><p class="dim">${o.modo==='tel'?'Giocate tutti: di notte il telefono fa il giro e ognuno sceglie in segreto.':'Il narratore tiene il telefono e legge ad alta voce. Non metterlo nell’elenco dei giocatori.'}</p><h3>Ruoli</h3><div class="gl">${passo('lupi','Lupi',nLupi(n),lupiMax(n))}${inter('v','Veggente','Scopre chi è un lupo')}${inter('g','Guardia','Protegge una persona ogni notte')}${inter('m','Medium','Scopre se chi è andato al rogo era un lupo')}</div>`:cat;
- return{t:'Chi gioca?',c:`<p class="dim">${G.r}</p>${M.nomi.length?`<div class="gn">${M.nomi.map((x,i)=>T('nome',esc(x.n),'',`data-v="${i}" aria-pressed="${!!x.on}"`)).join('')}</div>`:''}<form class="ga" data-f="nome"><input id="gio-n" placeholder="Aggiungi un nome" aria-label="Aggiungi un nome" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button class="gsec">Aggiungi</button></form><p class="red" role="alert" ${err?'':'hidden'}>${esc(err)}</p>${off?`<p class="dim">Tocca un nome per farlo giocare o lasciarlo fuori. ${T('pulisci','Cancella chi è fuori','lnk')}</p>`:''}${op}`,
+ return{t:'Chi gioca?',c:`<p class="dim">${G.r}</p>${M.nomi.length?`<div class="gn">${M.nomi.map((x,i)=>T('nome',esc(x.n),'',`data-v="${i}" aria-pressed="${!!x.on}"`)).join('')}</div>`:''}<form class="ga" data-f="nome"><input id="gio-n" placeholder="Aggiungi un nome" aria-label="Aggiungi un nome" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button class="gsec">Aggiungi</button></form><p class="red" role="alert" ${err?'':'hidden'}>${esc(err)}</p>${off?`<p class="dim">Tocca un nome per farlo giocare o lasciarlo fuori. ${T('pulisci','Cancella chi è fuori','lnk')}</p>`:''}${op}${nos}`,
  f:ok('inizia',manca>0?(manca===1?'Manca 1 persona':`Mancano ${manca} persone`):vuota?'Scegli una categoria':`Inizia in ${n}`,manca>0||vuota?'disabled':'')}}
 const nuova=g=>{const A=attivi(),n=A.length,o=O();
- if(g==='imp'){const[w,h]=pesca('imp/tutte',PAROLE),I=mescola(A.map((_,i)=>i)).slice(0,nImp(n));return{g,f:'dai',i:0,w,h,ind:o.ind,gio:A.map((x,i)=>({n:x,r:I.includes(i)?'i':'c',v:true})),primo:caso(n),giro:1}}
+ if(g==='imp'){const[w,h='']=pescaP(),I=mescola(A.map((_,i)=>i)).slice(0,nImp(n));return{g,f:'dai',i:0,w,h,ind:o.ind,gio:A.map((x,i)=>({n:x,r:I.includes(i)?'i':'c',v:true})),primo:caso(n),giro:1}}
  if(g==='lup'){const r=[...Array(nLupi(n)).fill('l'),...['v','g','m'].filter(k=>o[k])];while(r.length<n)r.push('c');const m=mescola(r);return{g,f:'dai',i:0,modo:o.modo,notte:1,az:{},gio:A.map((x,i)=>({n:x,r:m[i],v:true}))}}
  if(g==='ov')return{g,f:'tocca',gio:A.map(n=>({n})),i:caso(n)};
  if(g==='bom')return{g,f:'pronti',...pescaC('bom')};
  return carta({g})};
-const conta=k=>{const A=accese(k),n=A.reduce((s,c)=>s+TESTI[k][c].length,0);return[Math.max(1,n-A.reduce((s,c)=>s+resto(k,c),0)),n]};
+const conta=k=>{const A=accese(k),n=A.reduce((s,c)=>s+testi(k,c).length,0);return[Math.max(1,n-A.reduce((s,c)=>s+resto(k,c),0)),n]};
 const carta=p=>{Object.assign(p,pescaC(p.g));p.a=p.b=0;p.ril=false;p.num=conta(p.g);return p};
 // Domande già viste in questa partita, con i loro voti: prima = quelle dietro, dopo = quelle davanti se si è tornati indietro
 const foto=p=>({x:p.x,c:p.c,a:p.a,b:p.b,ril:p.ril,num:p.num});
@@ -1964,7 +1991,7 @@ const foto=p=>({x:p.x,c:p.c,a:p.a,b:p.b,ril:p.ril,num:p.num});
 const vivi=p=>p.gio.map((x,i)=>[x,i]).filter(([x])=>x.v);
 const scelte=(L,s)=>`<div class="gn">${L.map(([x,i])=>T('sc',esc(x.n),'',`data-v="${i}" aria-pressed="${s===i}"`)).join('')}</div>`;
 const passa=(n,x='Gli altri non devono guardare.')=>({t:esc(n),c:`<p class="dim" style="order:-1">Passa il telefono a</p><p class="dim">${x}</p>`,f:ok('mostra','Ci sono, fammi vedere'),k:'pas',m:true});
-const occhio=(k,p)=>{if(!p.c||!TESTI[k][p.c])return'';const[i,n]=p.num||conta(k);return`<p class="dim" style="order:-1">${p.c}. Domanda ${i} di ${n}</p>`};
+const occhio=(k,p)=>{if(!p.c)return'';const[i,n]=p.num||conta(k);return`<p class="dim" style="order:-1">${p.c}. Domanda ${i} di ${n}</p>`};
 const avantiIndietro=p=>ok('altra','Prossima')+sec('indietro','Torna alla precedente',p.prima?.length?'':'disabled');
 const ancora=ok('ancora','Un’altra partita')+sec('cambia','Cambia giocatori o regole');
 let conto=0;
@@ -1973,12 +2000,12 @@ const mmss=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`;
 const S={
 imp(p){const G=p.gio,I=G.filter(x=>x.r==='i').map(x=>esc(x.n)),piu=I.length>1;
  if(p.f==='dai'){const x=G[p.i],y=G[p.i+1],si=x.r==='i';
-  return{c:`<div class="cs"><div class="cp" aria-hidden="true"><b>${si?'Sei l’impostore':esc(p.w)}</b><span>${si?(p.ind?`Indizio: ${esc(p.h||p.c)}`:'Ascolta e bluffa')+(piu?`. Siete in ${I.length}`:''):'È la parola segreta'}</span></div><button type="button" class="cv" data-carta aria-describedby="gio-c"><span class="cd">Tocca a</span><h2 id="gio-t">${esc(x.n)}</h2><span class="cd cg" id="gio-c"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>Tieni il dito sulla card e tirala su. Quando lo togli si richiude.</span></button></div>`,f:ok('nascondi',y?`Passa il telefono a ${esc(y.n)}`:'Tutti pronti, si gioca',p.visto?'':'disabled'),k:'pas'}}
+  return{c:`<div class="cs"><div class="cp" aria-hidden="true"><b>${si?'Sei l’impostore':esc(p.w)}</b><span>${si?(p.ind&&(p.h||p.c)?`Indizio: ${esc(p.h||p.c)}`:'Ascolta e bluffa')+(piu?`. Siete in ${I.length}`:''):'È la parola segreta'}</span></div><button type="button" class="cv" data-carta aria-describedby="gio-c"><span class="cd">Tocca a</span><h2 id="gio-t">${esc(x.n)}</h2><span class="cd cg" id="gio-c"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>Tieni il dito sulla card e tirala su. Quando lo togli si richiude.</span></button></div>`,f:ok('nascondi',y?`Passa il telefono a ${esc(y.n)}`:'Tutti pronti, si gioca',p.visto?'':'disabled'),k:'pas'}}
  if(p.f==='gioca')return{t:`Inizia ${esc(G[p.primo].n)}`,c:`<p class="big">Uno alla volta, dite una parola legata a quella segreta.</p><p class="dim">Fate uno o due giri, poi discutete e votate. ${piu?`Gli impostori all’inizio erano ${I.length}.`:'L’impostore è uno solo.'}</p>`,f:ok('voto','Votiamo')+sec('svela','Svela tutto'),m:true};
  if(p.f==='voto')return{t:'Chi è l’impostore?',c:`<p class="dim">Votate per alzata di mano e toccate chi ha preso più voti.</p>${scelte(vivi(p),p.s)}`,f:ok('elimina','Conferma',p.s==null?'disabled':'')+sec('torna','Torniamo a parlare')};
  if(p.f==='esito'){const x=G[p.s],si=x.r==='i',N=G.filter(y=>y.v&&y.r==='i').length;
   return{t:si?`${esc(x.n)} era un impostore`:`${esc(x.n)} non era un impostore`,c:`<p class="big">${si?(N?`Ne ${N===1?'resta ancora uno':`restano ancora ${N}`}.`:'Ultima possibilità: se indovina la parola, vince lo stesso. L’ha indovinata?'):'Esce dal gioco e non può più parlare. '+(N>1?'Gli impostori sono ancora tra voi.':'L’impostore è ancora tra voi.')}</p>`,f:si&&!N?ok('indo','Sì, l’ha indovinata','data-v="1"')+sec('indo','No, ha sbagliato','data-v=""'):ok('giro','Un altro giro')+sec('svela','Svela tutto'),m:true}}
- return{t:p.vince==='i'?(piu?'Vincono gli impostori':'Vince l’impostore'):p.vince==='c'?'Vince il gruppo':'Ecco com’era',c:`<div class="gl"><div><span class="dim">La parola</span><b>${esc(p.w)}</b></div>${p.ind?`<div><span class="dim">L’indizio</span><b>${esc(p.h||p.c)}</b></div>`:''}<div><span class="dim">${piu?'Gli impostori':'L’impostore'}</span><b>${elenco(I)}</b></div></div>`,f:ancora,m:true}},
+ return{t:p.vince==='i'?(piu?'Vincono gli impostori':'Vince l’impostore'):p.vince==='c'?'Vince il gruppo':'Ecco com’era',c:`<div class="gl"><div><span class="dim">La parola</span><b>${esc(p.w)}</b></div>${p.ind&&(p.h||p.c)?`<div><span class="dim">L’indizio</span><b>${esc(p.h||p.c)}</b></div>`:''}<div><span class="dim">${piu?'Gli impostori':'L’impostore'}</span><b>${elenco(I)}</b></div></div>`,f:ancora,m:true}},
 
 lup(p){const G=p.gio,tel=p.modo==='tel',V=vivi(p);
  if(p.f==='dai'){const x=G[p.i];if(!p.ap)return passa(x.n);const c=G.filter((y,i)=>y.r==='l'&&i!==p.i).map(y=>esc(y.n));
@@ -2000,7 +2027,7 @@ lup(p){const G=p.gio,tel=p.modo==='tel',V=vivi(p);
  return{t:p.vince==='l'?(G.filter(x=>x.r==='l').length>1?'Vincono i lupi':'Vince il lupo'):'Vince il villaggio',c:`<p>${p.ultimo}</p><div class="gl">${G.map(x=>`<div><span>${esc(x.n)}</span><b${x.r==='l'?' class="red"':''}>${R[x.r][0]}</b></div>`).join('')}</div>`,f:ancora}},
 
 rif(p){const v=(k,t)=>T('conta',`<span>${t}</span><span class="dim">${p[k]} ${p[k]===1?'voto':'voti'}</span>`,'',`data-v="${k}"`),n=p.a+p.b;
- return{c:`${occhio('rif',p)}<h2 id="gio-t" tabindex="-1" class="gq">${esc(p.x[0])}</h2><div class="gp sn">${v('a','Sì')}${v('b','No')}</div>${p.ril?`<p class="big" role="status">${esc(p.x[1])}</p>`:`<div>${T('rilancia','Rilancia','lnk')}</div>`}<p class="dim">${n<2?'Toccate una risposta per ogni voto.':p.a===p.b?'Pari: ognuno convinca l’altra metà.':p.a&&p.b?`In minoranza c’è chi ha detto ${p.a<p.b?'sì':'no'}: parla per primo.`:'Tutti d’accordo: qualcuno provi a difendere l’altra risposta.'}</p>`,f:avantiIndietro(p),m:true}},
+ return{c:`${occhio('rif',p)}<h2 id="gio-t" tabindex="-1" class="gq">${esc(p.x[0])}</h2><div class="gp sn">${v('a','Sì')}${v('b','No')}</div>${p.ril?`<p class="big" role="status">${esc(p.x[1])}</p>`:p.x[1]?`<div>${T('rilancia','Rilancia','lnk')}</div>`:''}<p class="dim">${n<2?'Toccate una risposta per ogni voto.':p.a===p.b?'Pari: ognuno convinca l’altra metà.':p.a&&p.b?`In minoranza c’è chi ha detto ${p.a<p.b?'sì':'no'}: parla per primo.`:'Tutti d’accordo: qualcuno provi a difendere l’altra risposta.'}</p>`,f:avantiIndietro(p),m:true}},
 pref(p){const n=p.a+p.b,q=(k,t)=>T('conta',`<span>${esc(t)}</span><span class="dim">${n?`${p[k]} ${p[k]===1?'voto':'voti'}`:''}</span>`,'',`data-v="${k}"`);
  return{t:'Preferiresti…',c:`${occhio('pref',p)}<div class="gp">${q('a',p.x[0])}${q('b',p.x[1])}</div><p class="dim">Toccate una risposta per ogni voto. Chi è in minoranza si deve spiegare.</p>`,f:avantiIndietro(p),m:true}},
 nhm(p){return{t:'Non ho mai…',c:`${occhio('nhm',p)}<p class="big gq">${esc(p.x)}</p><p class="dim">Chi invece l’ha fatto alza la mano. Il gruppo può chiedere i dettagli.</p>`,f:avantiIndietro(p),m:true}},
@@ -2056,6 +2083,8 @@ const A={
  scegli(){const p=M.p;if(p.s==null)return;p.az[p.modo==='tel'?vivi(p)[p.i][1]:p.ch[p.i]]=p.s;p.s=null;avanti()},
  chiama(){const p=M.p;p.s=null;if(++p.i>=p.ch.length)lupAlba(p);avanti()},
  giorno(){suona();M.p.f='giorno';M.p.t=Date.now()+18e4;avanti()},
+ mie(v){scr=v;err='';tolta=null;disegna()},fatto(){scr='';err='';tolta=null;disegna()},
+ togli(v){const L=mie(scr);tolta={i:+v,q:L[v]};err='';mieScrivi(scr,L.filter((_,i)=>i!==+v));disegna(true)},rimetti(){if(!tolta)return;const L=mie(scr);L.splice(tolta.i,0,tolta.q);tolta=null;mieScrivi(scr,L);disegna(true)},
  tema(v){O().tema=v;pag=null;M.p=nuova('rif');avanti()},rilancia(){M.p.ril=true;salva();disegna(true)},
  altra(){const p=M.p;p.prima=[...(p.prima||[]),foto(p)].slice(-100);if(p.dopo?.length)Object.assign(p,p.dopo.pop());else carta(p);avanti()},
  indietro(){const p=M.p;if(!p.prima?.length)return;(p.dopo??=[]).push(foto(p));Object.assign(p,p.prima.pop());avanti()},conta(v){M.p[v]++;salva();disegna(true)},
@@ -2065,9 +2094,9 @@ const A={
  altrabomba(){Object.assign(M.p,pescaC('bom'));M.p.f='pronti';avanti()}};
 const pas=(k,d)=>{const n=attivi().length,v=k==='lupi'?nLupi(n):nImp(n);O()[k]=Math.max(1,Math.min(lupiMax(n),v+d));salva();disegna(true)};
 // Un doppio tocco non deve scoprire la schermata della persona dopo
-const FERMI=['cat','sc','conta','nome','opz','modo','meno','piu','pulisci','esci'];
+const FERMI=['togli','rimetti','cat','sc','conta','nome','opz','modo','meno','piu','pulisci','esci'];
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||b.disabled)return;if(D.contains(b)&&!FERMI.includes(b.dataset.g)&&Date.now()-tocco<400)return;A[b.dataset.g]?.(b.dataset.v)});
-D.addEventListener('submit',e=>{e.preventDefault();const n=D.querySelector('#gio-n').value.trim().replace(/\s+/g,' ');if(!n)return;const x=M.nomi.find(o=>o.n.toLowerCase()===n.toLowerCase());err='';if(x?.on)err=`${x.n} c’è già. Aggiungi l’iniziale del cognome.`;else if(x)x.on=true;else M.nomi.push({n,on:true});salva();disegna(true);const i=D.querySelector('#gio-n');if(err)i.value=n;i.focus()});
+D.addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.f==='mie')return aggiungiMia();const n=D.querySelector('#gio-n').value.trim().replace(/\s+/g,' ');if(!n)return;const x=M.nomi.find(o=>o.n.toLowerCase()===n.toLowerCase());err='';if(x?.on)err=`${x.n} c’è già. Aggiungi l’iniziale del cognome.`;else if(x)x.on=true;else M.nomi.push({n,on:true});salva();disegna(true);const i=D.querySelector('#gio-n');if(err)i.value=n;i.focus()});
 
 // La card dell'impostore: segue il dito verso l'alto e ricade appena lo si toglie
 let dito=null;
@@ -2082,5 +2111,5 @@ D.addEventListener('keydown',e=>{const c=e.target.closest('.cv');if(c&&/^( |Ente
 D.addEventListener('keyup',e=>{if(e.target.closest('.cv'))cala()});D.addEventListener('focusout',e=>{if(e.target.closest?.('.cv'))cala()});
 window.addEventListener('blur',cala);document.addEventListener('visibilitychange',cala);
 
-window.Giochi={head:()=>'<p class="dim" style="margin-top:4px">Si gioca in gruppo con un telefono solo.</p>',main:pagina,aperto:()=>D.open};
+window.Giochi={head:()=>'<p class="dim" style="margin-top:4px">Si gioca in gruppo con un telefono solo.</p>',main:pagina,aperto:()=>D.open,collega:d=>{deposito=d}};
 })();
