@@ -208,7 +208,107 @@ Se i sogni si potessero registrare, li faresti vedere a qualcuno?|Quale non most
 Se tutti dicessero solo la verità per un giorno, il mondo reggerebbe?|Quale frase ti farebbe più paura?
 Se potessi eliminare una sola invenzione, lo faresti?|Quale?
 Su una nave che affonda, cederesti il tuo posto a uno sconosciuto?|E se fosse molto più giovane di te?
-Se questa serata si ripetesse all’infinito, ti andrebbe bene?|Che cosa cambieresti?`},
+Se questa serata si ripetesse all’infinito, ti andrebbe bene?|Che cosa cambieresti?`,
+'Il tempo che passa':`Se sapessi di avere un solo anno, cambieresti vita domani?|E allora perché non cambiarla adesso?
+La morte dà senso alla vita?|Se fossimo eterni, ci importerebbe ancora di qualcosa?
+Hai già vissuto il periodo più bello della tua vita?|Te ne sei accorto mentre lo vivevi?
+Hai paura di invecchiare?|Che cosa temi di perdere per primo?
+Ti capita di vivere più nei ricordi che nel presente?|Quale ricordo visiti più spesso?
+Se una persona cara stesse per andarsene, avresti qualcosa da dirle che non le hai mai detto?|Che cosa ti trattiene dal dirlo oggi?
+Si muore davvero solo quando nessuno ci ricorda più?|Chi tieni vivo tu, parlandone?
+Il dolore per una perdita finisce?|O si impara soltanto a portarlo?
+Vorresti assistere al tuo funerale?|Chi ti sorprenderebbe vedere lì?
+Hai mai saputo, mentre succedeva, che era l’ultima volta?|E quale ultima volta ti è sfuggita?
+Il tempo guarisce tutto?|Quale ferita è rimasta uguale?
+Aspetti sempre che la vita vera cominci?|Dopo che cosa dovrebbe cominciare?
+Ti spaventa di più morire che non aver vissuto abbastanza?|Che cosa vorrebbe dire «abbastanza»?
+Diresti addio a una persona amata, sapendo che è l’ultima volta, invece di non saperlo?|Con quali parole?
+Quello che hai perso ti ha dato qualcosa?|Lo ridaresti indietro per tornare a prima?
+Da vecchio, sarai contento di come hai passato quest’anno?|Quale giorno ricorderai?
+Una vita breve può essere una vita completa?|Che cosa la rende completa?
+Ti pesa il tempo che hai sprecato?|Era davvero sprecato?
+Vorresti che chi ami morisse dopo di te?|Non è lasciargli il dolore più grande?
+Hai perdonato chi se n’è andato senza salutare?|Che cosa gli chiederesti?
+Tornare in un posto dell’infanzia fa bene?|O è meglio che resti com’era nella memoria?
+Il bambino che eri esiste ancora da qualche parte?|Quando esce fuori?
+Faresti qualcosa di importante anche se nessuno lo ricordasse?|Per chi lo faresti, allora?
+Parli della morte con chi ami?|Che cosa vorresti che sapessero?
+Se potessi rivedere un solo giorno, senza cambiare niente, lo faresti?|Riusciresti poi a tornare?`,
+'Dentro di te':`Sei la stessa persona quando nessuno ti guarda?|Quale delle due preferisci?
+C’è una parte di te che nessuno in questa stanza conosce?|Che cosa succederebbe se la mostrassi?
+Hai mai fatto del male a qualcuno sapendo di farlo?|Gliel’hai mai detto?
+Ti sei mai sentito solo in mezzo alle persone che ami?|Avevano modo di accorgersene?
+Il tuo carattere l’hai scelto tu?|Quanto viene da quello che ti hanno fatto?
+Chiedi agli altri un amore che non riesci a darti da solo?|Che cosa cerchi di sentirti dire?
+Porti ancora addosso una frase che ti hanno detto da piccolo?|Oggi ci credi ancora?
+Ti nascondi dietro le battute?|Che cosa diresti, se non potessi scherzare?
+Hai mai invidiato la vita di qualcuno in questa stanza?|Che cosa ti manca, di quello che ha?
+Ti senti mai un impostore nella tua vita?|Che cosa hai paura che scoprano?
+Hai costruito un muro dopo che ti hanno ferito?|Chi è rimasto fuori senza colpa?
+Se smettessi di essere utile agli altri, ti amerebbero lo stesso?|Chi, sicuramente?
+Sei più severo con te stesso che con chiunque altro?|Diresti a un amico quello che dici a te?
+Hai mai scambiato la paura per prudenza?|Che cosa ti è costato?
+Stai aspettando delle scuse che non arriveranno?|Riusciresti a lasciar perdere senza?
+Ti sei mai vergognato di essere felice mentre un altro stava male?|È giusto trattenersi?
+Il tuo lato peggiore ti ha mai salvato?|In che modo?
+Sai che cosa vuoi davvero?|O sai solo che cosa non vuoi?
+Hai mai perso te stesso per tenere qualcuno?|Come ti sei ritrovato?
+Se potessi incontrare la persona che saresti potuto diventare, vorresti farlo?|Che cosa ti rimprovererebbe?
+Ti è più facile dare che ricevere?|Che cosa ti mette a disagio nel ricevere?
+Hai mai desiderato che qualcuno insistesse a chiederti «come stai»?|Che cosa avresti risposto?
+Si può conoscere fino in fondo sé stessi?|Che cosa hai scoperto di te troppo tardi?
+La rabbia che provi è spesso tristezza?|Per che cosa?
+Se ti togliessero lavoro, amici e aspetto, resterebbe qualcosa che sei tu?|Che cosa?`,
+'Amare e lasciare andare':`Si può amare qualcuno senza capirlo?|E lasciarlo libero di non farsi capire?
+Amare vuol dire anche accettare che l’altro stia meglio senza di te?|Ci sei mai riuscito?
+Hai mai amato l’idea di una persona più della persona?|Quando te ne sei accorto?
+Si può odiare qualcuno che si ama ancora?|Quale dei due sentimenti finisce prima?
+Resti legato a qualcuno solo perché sa chi eri?|E a chi sei oggi, chi ci tiene?
+Un amore finito è un amore fallito?|Che cosa ti è rimasto di buono?
+Ti sei mai lasciato amare meno di quanto meritavi?|Perché ti sembrava abbastanza?
+Il perdono si deve a chi ce lo chiede?|E se lo chiede solo per stare meglio lui?
+Si può voler bene a chi ci ha fatto del male?|È debolezza o forza?
+Hai mai fatto soffrire qualcuno pur di non dire la verità?|La verità avrebbe fatto più male?
+Vorresti che un tuo ex leggesse tutto quello che pensi di lui oggi?|Che cosa lo stupirebbe?
+Si può essere gelosi del passato di qualcuno?|Che cosa ci toglie, davvero?
+C’è una persona a cui pensi ancora e che non lo sa?|Cambierebbe qualcosa, se lo sapesse?
+Amare tanto espone a farsi distruggere: ne vale la pena?|Lo rifaresti sapendo già come finisce?
+Chi ti ha amato di più lo sa, quanto è stato importante?|Glielo hai detto in tempo?
+Si può smettere di amare con la volontà?|E cominciare?
+Preferiresti essere capito che essere amato?|Da chi ti senti capito?
+Lasciar andare qualcuno è una forma d’amore?|O una scusa per non lottare?
+Hai mai chiesto a qualcuno di restare?|È servito?
+Le persone che entrano nella nostra vita per poco contano meno?|Chi ti ha cambiato in poche ore?
+Diresti a tua madre o a tuo padre la cosa per cui ce l’hai ancora con loro?|Che cosa speri che rispondano?
+Hai mai capito tardi quanto qualcuno ti volesse bene?|Da quale gesto?
+Si può essere felici con qualcuno e sentire che manca qualcosa?|Manca a lui o a te?
+Accetteresti di essere dimenticato da chi ami, se servisse a farlo stare bene?|Resteresti a guardare da lontano?
+Il silenzio tra due persone è sempre un problema?|Con chi riesci a stare zitto senza disagio?`,
+'Il senso delle cose':`La vita ha un senso?|O siamo noi a doverglielo dare?
+Preferiresti una verità che ti distrugge a una bugia che ti rende felice?|Ne hai mai scelta una?
+Si può essere felici sapendo che altri soffrono?|Quanto ti è lecito dimenticartene?
+Il male esiste?|O esistono solo persone ferite?
+Siamo davvero liberi di scegliere?|Quale tua scelta era già scritta da come sei cresciuto?
+Soffrire rende migliori?|O è una cosa che ci raccontiamo?
+La felicità è uno scopo giusto per una vita?|Che cosa metteresti al suo posto?
+Se nascendo altrove avresti creduto in altro, le tue idee sono davvero tue?|Quale hai scelto da solo?
+Credi in qualcosa che non puoi dimostrare?|Che cosa cambierebbe se fosse falso?
+Esiste un gesto del tutto disinteressato?|Qual è il più vicino che hai visto?
+Una persona vale per quello che fa?|E chi non può fare più niente?
+Se nessuno ti avesse mai visto fare del bene, lo avresti fatto lo stesso?|E la volta in cui non l’hai fatto?
+È più importante essere giusti che essere buoni?|Quando le due cose si sono scontrate?
+Avresti il coraggio di chi ha detto no quando tutti dicevano sì?|O ti piace solo pensarlo?
+Nati in un’altra epoca, avremmo accettato cose che oggi ci fanno orrore?|Quale nostra abitudine farà orrore a chi verrà?
+Tutto quello che succede ha un motivo?|Lo diresti a chi ha appena perso qualcuno?
+Si può vivere bene senza credere in niente?|A che cosa ti aggrappi quando va male?
+Hai reso migliore la vita di qualcuno?|Te l’ha mai detto?
+Bisogna toccare il fondo per cambiare davvero?|Che cosa ha fatto cambiare te?
+Se la tua vita fosse un libro, ti interesserebbe leggerlo?|Quale capitolo salteresti?
+La bellezza può salvare qualcuno?|Quale canzone, luogo o persona ha salvato te?
+Avere tutto toglierebbe il gusto di desiderare?|Che cosa vuoi solo perché non puoi averlo?
+Sapere di più rende più felici?|Che cosa vorresti non aver mai saputo?
+L’essere umano è buono per natura?|Che cosa hai visto che te lo fa pensare?
+Se qualcuno ti dicesse adesso che stai bene così come sei, gli crederesti?|Chi vorresti che te lo dicesse?`},
 pref:{
 'Assurde':`Poter volare, ma solo a un metro da terra|Essere invisibile, ma solo quando nessuno ti guarda
 Cantare ogni volta che parli|Ballare ogni volta che cammini
