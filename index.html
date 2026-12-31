@@ -133,7 +133,8 @@ const norm=x=>{x.acc=Array.isArray(x.acc)?x.acc:DEF();x.tr??=[];x.loan??=[];if(x
  {const L=a=>Array.isArray(a)?a.filter(o=>o&&typeof o==='object'&&o.id):[],st=v=>String(v??''),D=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:'',M=v=>[1,2,3,4,5,6,7,8,9,10,11,12].includes(+v)?+v:0,n=v=>+v>0&&isFinite(v)?+v:0;
  x.ob=L(x.ob).filter(g=>/^\d{4}$/.test(g.y)&&g.t).map(g=>({id:st(g.id),y:st(g.y),t:st(g.t),tp:['n','m'].includes(g.tp)&&n(g.n)?g.tp:'s',n:n(g.n),u:st(g.u),w:st(g.w),m0:M(g.m0)||1,ok:D(g.ok),obl:L(g.obl).filter(o=>D(o.date).startsWith(g.y)&&n(o.n)).map(o=>({id:st(o.id),date:o.date,n:n(o.n)})),obs:L(g.obs).filter(o=>o.t).map(o=>({id:st(o.id),t:st(o.t),m:M(o.m),d:D(o.d)}))}))}
  {const L=a=>Array.isArray(a)?a.filter(o=>o&&typeof o==='object'&&String(o.n??'').trim()):[],c=o=>({n:String(o.n),q:String(o.q??'')});x.sp=L(x.sp).filter(o=>o.id).map(o=>({id:String(o.id),...c(o),ok:o.ok?1:0}));
- x.spu=(Array.isArray(x.spu)?x.spu:[]).filter(u=>u&&u.id&&/^\d{4}-\d\d-\d\d$/.test(u.date)).map(u=>({id:String(u.id),date:u.date,L:L(u.L).map(c)})).filter(u=>u.L.length)}
+ x.spu=(Array.isArray(x.spu)?x.spu:[]).filter(u=>u&&u.id&&/^\d{4}-\d\d-\d\d$/.test(u.date)).map(u=>({id:String(u.id),date:u.date,L:L(u.L).map(c)})).filter(u=>u.L.length);
+ x.spm=(Array.isArray(x.spm)?x.spm.filter(n=>typeof n==='string'&&n.trim()):[...new Set(x.spu.flatMap(u=>u.L.map(o=>o.n)))]).slice(0,300)}
  x.plc??={};x.nomi=x.nomi&&typeof x.nomi==='object'?Object.fromEntries(Object.entries(x.nomi).map(([k,n])=>[k,String(n)])):{};x.paid.forEach(o=>o.amt=+o.amt);x.rec.forEach(o=>o.amt=+o.amt);x.acc.forEach(a=>a.start=+a.start||0);x.loan.forEach(l=>{l.amt=+l.amt;l.back.forEach(b=>b.amt=+b.amt)});x.tr.forEach(t=>t.amt=+t.amt);x.mov.forEach(m=>m.amt=+m.amt);return x};
 const okv=a=>a===undefined||Array.isArray(a)&&a.every(o=>o&&/^\d{4}-\d\d-\d\d$/.test(o.date)&&isFinite(o.amt));
 const okAll=x=>valid(x)&&okv(x.tr)&&okv(x.loan)&&(x.loan||[]).every(l=>Array.isArray(l.back)&&okv(l.back))&&(x.rec===undefined||Array.isArray(x.rec)&&x.rec.every(o=>o&&/^\d{4}-\d\d-\d\d$/.test(o.next)&&isFinite(o.amt)&&(!o.sh||Array.isArray(o.ppl))))&&okv(x.paid)&&okv(x.work)&&okv(x.dl)&&(x.gol===undefined||Array.isArray(x.gol)&&x.gol.every(g=>g&&isFinite(g.amt)&&/^\d{4}-\d\d-\d\d$/.test(g.by)&&Array.isArray(g.put)&&okv(g.put)));
@@ -854,7 +855,7 @@ Object.assign(A,{tab(b){dt='og';dsel=today();dpg=0;dTab(b)},dt(b){dt=b.v;dpg=dW(
  dck(b){const x=dAt(dsel).find(x=>x.id===b.v);if(x)change(()=>dSet(x,x.log&&!x.log.x?null:{}))},
  dx(b){const x=dAt(dsel).find(x=>x.id===b.v);if(!x)return;dxp=x.id;F.dx.p=`${esc(x.m)}: ${esc(x.t.replace(/\n/g,', '))}.${x.log?.x?' Lascia vuoto per togliere quello che hai segnato.':''}`;open('dx',undefined,{x:x.log?.x||'',xk:x.log?.xk||0})},
  dall(){const L=[...$('form').querySelectorAll('.gg input')],a=L.every(x=>x.checked);L.forEach(x=>x.checked=!a)}});
-// Lista della spesa. S.sp = lista di adesso [{id,n:cosa,q:quantità o '',ok:1 se è già nel carrello}], S.spu = spese fatte, dalla più recente, al massimo 10 [{id,date,L:[{n,q}]}]
+// Lista della spesa. S.sp = lista di adesso [{id,n:cosa,q:quantità o '',ok:1 se è già nel carrello}], S.spu = spese fatte, dalla più recente, al massimo 10 [{id,date,L:[{n,q}]}], S.spm = nomi di tutto quello che è uscito dalla lista, dal più recente, per i suggerimenti
 let spq='',spo=null;
 const SU='kg|grammi|gr|g|hg|etti|etto|ml|cl|litri|litro|lt|l|pz|pezzi|pezzo|confezioni|confezione|conf|pacchi|pacco|bottiglie|bottiglia|vasetti|vasetto|scatole|scatola|lattine|lattina|fette|fetta|cucchiaini|cucchiaino|cucchiai|cucchiaio',SN='(?!0\\d|0(?![.,]))\\d+(?:[.,]\\d+)?';
 const nC=n=>n===1?'1 cosa':n+' cose',spU=u=>{u=(u||'').toLowerCase();return{grammi:'g',gr:'g',litri:'l',litro:'l',lt:'l'}[u]||u};
@@ -866,8 +867,11 @@ const spIn=n=>S.sp.find(x=>gk(x.n)===gk(n));
 // Aggiunge alla lista senza doppioni: se c'è già aggiorna la quantità, e se era nel carrello torna da prendere
 const spAgg=L=>L.forEach(({n,q})=>{const x=spIn(n);if(!x)S.sp.push({id:uid(),n,q,ok:0});else{x.ok=0;if(q)x.q=q}});
 const spAdd=()=>{const L=spq.split(/[;\n]|,(?!\d)/).map(spR).filter(x=>x.n),f=()=>$('spi')?.focus();if(!L.length)return f();const old=L.length===1&&!L[0].q&&spIn(L[0].n);spq='';if(old&&!old.ok){draw();toast(`«${old.n}» è già in lista`);return f()}change(()=>spAgg(L));f()};
-// Mentre si scrive, le cose comprate le altre volte
-const spSug=()=>{const k=gk(spq.split(/[,;]/).pop());if(!k)return'';const M=new Map();for(const u of S.spu)for(const x of u.L)if(!M.has(gk(x.n)))M.set(gk(x.n),x.n);return[...M].filter(([g,n])=>g!==k&&(g.startsWith(k)||g.includes(' '+k))&&!spIn(n)).slice(0,4).map(([,n])=>btn('sppick',esc(n),'',`type="button" data-v="${esc(n)}"`)).join('')};
+// Si ricorda quando una cosa esce dalla lista, così un nome corretto prima non lascia quello sbagliato tra i suggerimenti
+const spMem=L=>{const N=[...new Map(L.map(x=>[gk(x.n),x.n])).values()];S.spm=[...N,...S.spm.filter(n=>!N.some(m=>gk(m)===gk(n)))].slice(0,300)};
+// Mentre si scrive, le cose messe in lista le altre volte: prima quelle che iniziano così, poi quelle con una parola che inizia così
+const spPez=()=>{const i=Math.max(spq.lastIndexOf(';'),spq.search(/,(?!\d)[^,;]*$/));return[i<0?'':spq.slice(0,i+1)+' ',spR(spq.slice(i+1))]};
+const spSug=()=>{const k=dLow(spPez()[1].n).trim();if(!k)return'';const L=S.spm.filter(n=>!spIn(n)).map(n=>[dLow(n),n]);return[...L.filter(([g])=>g.startsWith(k)),...L.filter(([g])=>!g.startsWith(k)&&g.includes(' '+k))].slice(0,5).map(([,n])=>btn('sppick',esc(n),'',`type="button" data-v="${esc(n)}"`)).join('')};
 // Dal piano della dieta: gli stessi cibi si sommano su tutta la settimana
 const spDie=()=>{const M=new Map();for(const p of S.dp)for(const t of p.t.split('\n')){const{n,q}=spR(t);if(!n)continue;const m=/^([\d,]+) ?(.*)$/.exec(q),k=gk(n),o=M.get(k)||{n,T:{}};if(m){let v=gn(m[1]),u=m[2];if(u==='kg'){v*=1e3;u='g'}if(u==='l'){v*=1e3;u='ml'}o.T[u]=(o.T[u]||0)+v*p.gg.length}M.set(k,o)}
  return[...M.values()].filter(o=>{const x=spIn(o.n);return!x||x.ok}).map(o=>({n:o.n,q:Object.entries(o.T).map(([u,v])=>v>=1e3&&(u==='g'||u==='ml')?fk(v/1e3)+(u==='g'?' kg':' l'):(fk(v)+' '+u).trim()).join(' + ')})).sort((a,b)=>a.n.localeCompare(b.n,'it'))};
@@ -880,7 +884,7 @@ V.spe={n:'Lista della spesa',s:'Spesa',agg:'Cosa da comprare',ic:'<path d="M3.50
  piu(){$('spi')?.focus();scrollTo(0,0)},
  head(){const n=S.sp.filter(x=>!x.ok).length,c=S.sp.length-n;return`<p class="sum">${n}</p><p class="dim">${n===1?'cosa':'cose'} da prendere${c?`, ${c} nel carrello`:''}</p>`},
  main(){const T=S.sp.filter(x=>!x.ok),C=S.sp.filter(x=>x.ok),[u,...P]=S.spu;
-  return`<section><form id="spf" class="row" style="padding-block:8px"><input id="spi" class="g" value="${esc(spq)}" placeholder="Cosa serve?" aria-label="Cosa ti serve" autocomplete="off" enterkeyhint="done"><button class="ok" style="flex:none">Aggiungi</button></form><div class="sg" id="sg-sp" role="group" aria-label="Comprate le altre volte">${spSug()}</div>${on('die')&&S.dp.length?`<button class="led" style="border:0" data-a="spdie"><span>Prendi dalla dieta</span>${go}</button>`:''}</section>
+  return`<section><form id="spf" class="row" style="padding-block:8px"><input id="spi" class="g" value="${esc(spq)}" placeholder="Cosa serve?" aria-label="Cosa ti serve" autocomplete="off" enterkeyhint="done"><button class="ok" style="flex:none">Aggiungi</button></form><div class="sg" id="sg-sp" role="group" aria-label="Messe in lista le altre volte">${spSug()}</div>${on('die')&&S.dp.length?`<button class="led" style="border:0" data-a="spdie"><span>Prendi dalla dieta</span>${go}</button>`:''}</section>
  <section>${hd('Da prendere',S.sp.length?btn('spno','Svuota','lnk'):'')}${T.map(spRow).join('')||`<p class="empty">${C.length?'Hai preso tutto.':u?'La lista è vuota. Scrivi cosa ti serve, oppure riprendi l’ultima spesa qui sotto.':'La lista è vuota. Scrivi qui sopra cosa ti serve, anche più cose insieme: latte 2 l, uova, pane.'}</p>`}</section>
  ${C.length?`<section>${hd('Nel carrello')}${C.map(spRow).join('')}</section>`:''}${S.sp.length?btn('spok',C.length?'Spesa fatta':'Ho preso tutto',C.length?'ok':'sec','style="width:100%;margin-block:12px"'):''}
  ${u?`<section>${hd('Ultima spesa',btn('sptut','Rimetti tutto','lnk',`data-v="${esc(u.id)}"`))}<p class="dim" style="padding-bottom:8px">${cap(dfmt(u.date,{weekday:'long',day:'numeric',month:'long'}))}</p>${spOld(u)}</section>`:''}
@@ -888,15 +892,16 @@ V.spe={n:'Lista della spesa',s:'Spesa',agg:'Cosa da comprare',ic:'<path d="M3.50
 const spTut=L=>{const N=L.filter(x=>{const c=spIn(x.n);return!c||c.ok});if(!N.length)return toast('Sono già tutte in lista');change(()=>spAgg(N),N.length===1?'1 cosa aggiunta':N.length+' cose aggiunte')};
 Object.assign(A,{
  spck(b){change(()=>{const x=S.sp.find(x=>x.id===b.v);x.ok=x.ok?0:1})},
- spno(){change(()=>S.sp=[],'Lista svuotata')},
+ spno(){change(()=>{spMem(S.sp);S.sp=[]},'Lista svuotata')},
  // Se qualcosa è spuntato vale solo quello, il resto rimane in lista. Due volte nello stesso giorno sono una spesa sola
- spok(){const C=S.sp.filter(x=>x.ok),L=C.length?C:S.sp,r=S.sp.length-L.length;if(!L.length)return;change(()=>{const N=L.map(({n,q})=>({n,q})),o=S.spu.find(u=>u.date===today());if(o)o.L=[...o.L.filter(x=>!N.some(y=>gk(y.n)===gk(x.n))),...N];else S.spu=[{id:uid(),date:today(),L:N},...S.spu].slice(0,10);S.sp=S.sp.filter(x=>!L.includes(x))},'Spesa salvata'+(r?r===1?'. 1 cosa resta in lista':`. ${r} cose restano in lista`:''));scrollTo(0,0)},
+ spok(){const C=S.sp.filter(x=>x.ok),L=C.length?C:S.sp,r=S.sp.length-L.length;if(!L.length)return;change(()=>{spMem(L);const N=L.map(({n,q})=>({n,q})),o=S.spu.find(u=>u.date===today());if(o)o.L=[...o.L.filter(x=>!N.some(y=>gk(y.n)===gk(x.n))),...N];else S.spu=[{id:uid(),date:today(),L:N},...S.spu].slice(0,10);S.sp=S.sp.filter(x=>!L.includes(x))},'Spesa salvata'+(r?r===1?'. 1 cosa resta in lista':`. ${r} cose restano in lista`:''));scrollTo(0,0)},
  spri(b){const x=S.spu.find(u=>u.id===b.v)?.L[b.i];if(x)change(()=>spAgg([x]))},
  sptut(b){const u=S.spu.find(u=>u.id===b.v);if(u)spTut(u.L)},spo(b){spo=spo===b.v?null:b.v;draw()},
  spdel(b){change(()=>S.spu=S.spu.filter(u=>u.id!==b.v),'Spesa eliminata')},
- sppick(b){const i=Math.max(spq.lastIndexOf(','),spq.lastIndexOf(';'));spq=(i<0?'':spq.slice(0,i+1)+' ')+b.v;spAdd()},
+ sppick(b){const[t,{q}]=spPez();spq=t+b.v+(q?' '+q:'');spAdd()},
  spdie(){const L=spDie();if(!L.length)return toast('I cibi della dieta sono già tutti in lista');foglio('Prendi dalla dieta',`<p>Quello che serve per una settimana del tuo piano. Togli la spunta a quello che hai già in casa.</p><fieldset class="pk" id="spdl"><legend>Cibi della settimana</legend>${L.map(x=>`<label><input type="checkbox" checked data-n="${esc(x.n)}" data-q="${esc(x.q)}"><span>${esc(x.n)}${x.q?` <span class="dim">${esc(x.q)}</span>`:''}</span></label>`).join('')}</fieldset><p id="err" role="alert"></p>${btn('spdok','Aggiungi alla lista','ok','type="button"')}`)},
  spdok(){const L=[...$('spdl').querySelectorAll(':checked')].map(e=>({n:e.dataset.n,q:e.dataset.q}));if(!L.length)return $('err').textContent='Scegli almeno una cosa.';close();spTut(L)}});
+const spCanc=A.del;A.del=b=>{const x=sheet?.k==='sp'&&S.sp.find(x=>x.id===sheet.id);if(!x)return spCanc(b);close();change(()=>{spMem([x]);S.sp=S.sp.filter(o=>o!==x)},'Eliminato')};
 $('main').addEventListener('input',e=>{if(e.target.id==='spi'){spq=e.target.value;$('sg-sp').innerHTML=spSug()}});
 document.addEventListener('submit',e=>{if(e.target.id==='spf'){e.preventDefault();e.stopPropagation();spAdd()}},true);
 const auto=()=>{const n=runRec();if(on('fin'))recMsg.push(...n);if(n.length)draw()};
