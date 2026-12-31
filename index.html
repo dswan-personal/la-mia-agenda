@@ -124,6 +124,8 @@ const norm=x=>{x.acc=Array.isArray(x.acc)?x.acc:DEF();x.tr??=[];x.loan??=[];if(x
  {const L=a=>Array.isArray(a)?a.filter(o=>o&&typeof o==='object'):[],st=v=>String(v??''),h=v=>/^\d\d:\d\d$/.test(v)?v:'',kc=v=>+v>0&&+v<=9999?Math.round(+v):0;
  x.dp=L(x.dp).filter(o=>o.id&&o.m).map(o=>({id:st(o.id),m:st(o.m),h:h(o.h),gg:Array.isArray(o.gg)?[1,2,3,4,5,6,7].filter(n=>o.gg.includes(n)):[],t:st(o.t),k:kc(o.k),ks:kc(o.k)&&o.ks?1:0})).filter(o=>o.gg.length);
  x.dlog=L(x.dlog).filter(o=>o.id&&o.m&&/^\d{4}-\d\d-\d\d$/.test(o.date)).map(o=>({id:st(o.id),date:o.date,p:st(o.p),m:st(o.m),h:h(o.h),t:st(o.t),k:kc(o.k),ks:kc(o.k)&&o.ks?1:0,x:st(o.x),xk:kc(o.xk)}))}
+ {const L=a=>Array.isArray(a)?a.filter(o=>o&&typeof o==='object'&&String(o.n??'').trim()):[],c=o=>({n:String(o.n),q:String(o.q??'')});x.sp=L(x.sp).filter(o=>o.id).map(o=>({id:String(o.id),...c(o),ok:o.ok?1:0}));
+ x.spu=(Array.isArray(x.spu)?x.spu:[]).filter(u=>u&&u.id&&/^\d{4}-\d\d-\d\d$/.test(u.date)).map(u=>({id:String(u.id),date:u.date,L:L(u.L).map(c)})).filter(u=>u.L.length)}
  x.plc??={};x.nomi=x.nomi&&typeof x.nomi==='object'?Object.fromEntries(Object.entries(x.nomi).map(([k,n])=>[k,String(n)])):{};x.paid.forEach(o=>o.amt=+o.amt);x.rec.forEach(o=>o.amt=+o.amt);x.acc.forEach(a=>a.start=+a.start||0);x.loan.forEach(l=>{l.amt=+l.amt;l.back.forEach(b=>b.amt=+b.amt)});x.tr.forEach(t=>t.amt=+t.amt);x.mov.forEach(m=>m.amt=+m.amt);return x};
 const okv=a=>a===undefined||Array.isArray(a)&&a.every(o=>o&&/^\d{4}-\d\d-\d\d$/.test(o.date)&&isFinite(o.amt));
 const okAll=x=>valid(x)&&okv(x.tr)&&okv(x.loan)&&(x.loan||[]).every(l=>Array.isArray(l.back)&&okv(l.back))&&(x.rec===undefined||Array.isArray(x.rec)&&x.rec.every(o=>o&&/^\d{4}-\d\d-\d\d$/.test(o.next)&&isFinite(o.amt)&&(!o.sh||Array.isArray(o.ppl))))&&okv(x.paid)&&okv(x.work)&&okv(x.dl)&&(x.gol===undefined||Array.isArray(x.gol)&&x.gol.every(g=>g&&isFinite(g.amt)&&/^\d{4}-\d\d-\d\d$/.test(g.by)&&Array.isArray(g.put)&&okv(g.put)));
@@ -335,7 +337,7 @@ V.cal.main=()=>{if(cv==='tu')return tuMain();if(cv==='sc')return scMain()+bdSec(
 //  s nome corto per la barra; info() la riga sotto il nome in Altro; k il modulo che apre il tasto +, oppure piu() se il + fa altro;
 //  agg il nome nell'elenco «Cosa vuoi aggiungere?». Senza k né piu il + apre quell'elenco.
 // La barra tiene tre pagine, le altre finiscono da sole in Altro. La scelta sta fuori dal backup, come il saldo nascosto.
-const NK='mia-agenda-barra',ORD=['cal','fin','pal','die','gio','bat','film'];let nb=[];try{const x=JSON.parse(localStorage.getItem(NK));if(Array.isArray(x))nb=x}catch{}
+const NK='mia-agenda-barra',ORD=['cal','fin','pal','die','gio','bat','film','spe'];let nb=[];try{const x=JSON.parse(localStorage.getItem(NK));if(Array.isArray(x))nb=x}catch{}
 V.alt={n:'Altro',ic:'<path d="M4.5 4.500h6v6h-6zM13.500 4.500h6v6h-6zM4.500 13.500h6v6h-6zM13.500 13.500h6v6h-6z"/>',head(){return''},
  main(){return`<section class="vo">${pagK().filter(k=>!inBar().includes(k)).map(k=>`<button class="led" data-a="tab" data-v="${k}">${ic(V[k].ic)}<span class="g"><strong>${esc(V[k].n)}</strong><span class="dim">${esc(V[k].info?.()||'')}</span></span>${go}</button>`).join('')}</section>${impSec([['Pagine nella barra','','','barra']])}`}};
 const pagK=()=>{const K=Object.keys(V).filter(k=>k!=='alt');return[...ORD.filter(k=>V[k]),...K.filter(k=>!ORD.includes(k))]};
@@ -830,6 +832,51 @@ Object.assign(A,{tab(b){dt='og';dsel=today();dpg=0;dTab(b)},dt(b){dt=b.v;dpg=dW(
  dck(b){const x=dAt(dsel).find(x=>x.id===b.v);if(x)change(()=>dSet(x,x.log&&!x.log.x?null:{}))},
  dx(b){const x=dAt(dsel).find(x=>x.id===b.v);if(!x)return;dxp=x.id;F.dx.p=`${esc(x.m)}: ${esc(x.t.replace(/\n/g,', '))}.${x.log?.x?' Lascia vuoto per togliere quello che hai segnato.':''}`;open('dx',undefined,{x:x.log?.x||'',xk:x.log?.xk||0})},
  dall(){const L=[...$('form').querySelectorAll('.gg input')],a=L.every(x=>x.checked);L.forEach(x=>x.checked=!a)}});
+// Lista della spesa. S.sp = lista di adesso [{id,n:cosa,q:quantità o '',ok:1 se è già nel carrello}], S.spu = spese fatte, dalla più recente, al massimo 10 [{id,date,L:[{n,q}]}]
+let spq='',spo=null;
+const SU='kg|grammi|gr|g|hg|etti|etto|ml|cl|litri|litro|lt|l|pz|pezzi|pezzo|confezioni|confezione|conf|pacchi|pacco|bottiglie|bottiglia|vasetti|vasetto|scatole|scatola|lattine|lattina|fette|fetta|cucchiaini|cucchiaino|cucchiai|cucchiaio',SN='(?!0\\d|0(?![.,]))\\d+(?:[.,]\\d+)?';
+const nC=n=>n===1?'1 cosa':n+' cose',spU=u=>{u=(u||'').toLowerCase();return{grammi:'g',gr:'g',litri:'l',litro:'l',lt:'l'}[u]||u};
+// «latte 2 l», «500 g di pasta», «uova x6» → cosa e quantità. Senza un numero chiaro resta tutto nel nome, come «farina 00»
+const spR=t=>{t=t.replace(/^[\s\-–•*]+/,'').replace(/\s*\(?(?:circa |ca\.? |~ ?)?\d[\d.]*\s*k?cal(?:orie)?\.?\)?(?![\p{L}])/giu,'').replace(/\s+/g,' ').replace(/[\s.:]+$/,'').trim();
+ const E=new RegExp(`^(.*\\p{L}.*?)[\\s,:]+\\(?(?:[x×]\\s*)?(${SN})\\s*(${SU})?\\)?$`,'iu').exec(t),I=E?null:new RegExp(`^(${SN})\\s*(?:(${SU})(?![\\p{L}])\\.?)?\\s*[x×]?\\s+(?:di |d[’'])?\\s*(.*\\p{L}.*)$`,'iu').exec(t),[n,q,u]=E?[E[1],E[2],E[3]]:I?[I[3],I[1],I[2]]:[t,'',''];
+ return{n:n?cap(n.trim()):'',q:q?(q.replace('.',',')+' '+spU(u)).trim():''}};
+const spIn=n=>S.sp.find(x=>gk(x.n)===gk(n));
+// Aggiunge alla lista senza doppioni: se c'è già aggiorna la quantità, e se era nel carrello torna da prendere
+const spAgg=L=>L.forEach(({n,q})=>{const x=spIn(n);if(!x)S.sp.push({id:uid(),n,q,ok:0});else{x.ok=0;if(q)x.q=q}});
+const spAdd=()=>{const L=spq.split(/[;\n]|,(?!\d)/).map(spR).filter(x=>x.n),f=()=>$('spi')?.focus();if(!L.length)return f();const old=L.length===1&&!L[0].q&&spIn(L[0].n);spq='';if(old&&!old.ok){draw();toast(`«${old.n}» è già in lista`);return f()}change(()=>spAgg(L));f()};
+// Mentre si scrive, le cose comprate le altre volte
+const spSug=()=>{const k=gk(spq.split(/[,;]/).pop());if(!k)return'';const M=new Map();for(const u of S.spu)for(const x of u.L)if(!M.has(gk(x.n)))M.set(gk(x.n),x.n);return[...M].filter(([g,n])=>g!==k&&(g.startsWith(k)||g.includes(' '+k))&&!spIn(n)).slice(0,4).map(([,n])=>btn('sppick',esc(n),'',`type="button" data-v="${esc(n)}"`)).join('')};
+// Dal piano della dieta: gli stessi cibi si sommano su tutta la settimana
+const spDie=()=>{const M=new Map();for(const p of S.dp)for(const t of p.t.split('\n')){const{n,q}=spR(t);if(!n)continue;const m=/^([\d,]+) ?(.*)$/.exec(q),k=gk(n),o=M.get(k)||{n,T:{}};if(m){let v=gn(m[1]),u=m[2];if(u==='kg'){v*=1e3;u='g'}if(u==='l'){v*=1e3;u='ml'}o.T[u]=(o.T[u]||0)+v*p.gg.length}M.set(k,o)}
+ return[...M.values()].filter(o=>{const x=spIn(o.n);return!x||x.ok}).map(o=>({n:o.n,q:Object.entries(o.T).map(([u,v])=>v>=1e3&&(u==='g'||u==='ml')?fk(v/1e3)+(u==='g'?' kg':' l'):(fk(v)+' '+u).trim()).join(' + ')})).sort((a,b)=>a.n.localeCompare(b.n,'it'))};
+const spRow=x=>`<div class="li dr"><button class="t${x.ok?' done':''}" data-a="edit" data-k="sp" data-v="${esc(x.id)}"><strong>${esc(x.n)}</strong>${x.q?`<span class="dim">${esc(x.q)}</span>`:''}</button><button class="ck" data-a="spck" data-v="${esc(x.id)}" aria-pressed="${!!x.ok}" aria-label="${esc(x.n)}: nel carrello"></button></div>`;
+const spOld=u=>`${u.L.map((x,i)=>{const c=spIn(x.n);return`<button class="led" data-a="spri" data-v="${esc(u.id)}" data-i="${i}" ${c&&!c.ok?'disabled':''}><span>${esc(x.n)}${x.q?` <span class="dim">${esc(x.q)}</span>`:''}</span><span class="${c&&!c.ok?'dim':'lnk'}" style="flex:none">${c&&!c.ok?'In lista':'Aggiungi'}</span></button>`}).join('')}<div class="acts" style="border-top:1px solid var(--line)">${btn('spdel','Elimina questa spesa','del',`data-v="${esc(u.id)}"`)}</div>`;
+F.sp={h:'Cosa da comprare',f:()=>[['n','Cosa','text',1],['q','Quantità (se serve)','text']],d:()=>({})};
+F.wipe.p=F.wipe.p.replace('dieta,','dieta, lista della spesa,');
+V.spe={n:'Lista della spesa',s:'Spesa',agg:'Cosa da comprare',ic:'<path d="M3.500 5h2.300l2.200 10h9.500l2-7.500H6.500"/><circle cx="9" cy="19" r="1.300"/><circle cx="16.500" cy="19" r="1.300"/>',
+ info(){const n=S.sp.filter(x=>!x.ok).length;return n?`${nC(n)} da prendere`:S.spu.length?'Ultima spesa: '+dl(S.spu[0].date):'Quello che ti serve e l’ultima spesa fatta'},
+ piu(){$('spi')?.focus();scrollTo(0,0)},
+ head(){const n=S.sp.filter(x=>!x.ok).length,c=S.sp.length-n;return`<p class="sum">${n}</p><p class="dim">${n===1?'cosa':'cose'} da prendere${c?`, ${c} nel carrello`:''}</p>`},
+ main(){const T=S.sp.filter(x=>!x.ok),C=S.sp.filter(x=>x.ok),[u,...P]=S.spu;
+  return`<section><form id="spf" class="row" style="padding-block:8px"><input id="spi" class="g" value="${esc(spq)}" placeholder="Cosa serve?" aria-label="Cosa ti serve" autocomplete="off" enterkeyhint="done"><button class="ok" style="flex:none">Aggiungi</button></form><div class="sg" id="sg-sp" role="group" aria-label="Comprate le altre volte">${spSug()}</div>${S.dp.length?`<button class="led" style="border:0" data-a="spdie"><span>Prendi dalla dieta</span>${go}</button>`:''}</section>
+ <section>${hd('Da prendere',S.sp.length?btn('spno','Svuota','lnk'):'')}${T.map(spRow).join('')||`<p class="empty">${C.length?'Hai preso tutto.':u?'La lista è vuota. Scrivi cosa ti serve, oppure riprendi l’ultima spesa qui sotto.':'La lista è vuota. Scrivi qui sopra cosa ti serve, anche più cose insieme: latte 2 l, uova, pane.'}</p>`}</section>
+ ${C.length?`<section>${hd('Nel carrello')}${C.map(spRow).join('')}</section>`:''}${S.sp.length?btn('spok','Spesa fatta','ok','style="width:100%;margin-block:12px"'):''}
+ ${u?`<section>${hd('Ultima spesa',btn('sptut','Rimetti tutto','lnk',`data-v="${esc(u.id)}"`))}<p class="dim" style="padding-bottom:8px">${cap(dfmt(u.date,{weekday:'long',day:'numeric',month:'long'}))}</p>${spOld(u)}</section>`:''}
+ ${P.length?`<section>${hd('Spese di prima')}${P.map(p=>`<button class="led" data-a="spo" data-v="${esc(p.id)}" aria-expanded="${spo===p.id}"><span>${dl(p.date)}</span><span class="dim">${nC(p.L.length)}</span></button>${spo===p.id?btn('sptut','Rimetti tutto','lnk',`data-v="${esc(p.id)}"`)+spOld(p):''}`).join('')}</section>`:''}`}};
+const spTut=L=>{const N=L.filter(x=>{const c=spIn(x.n);return!c||c.ok});if(!N.length)return toast('Sono già tutte in lista');change(()=>spAgg(N),N.length===1?'1 cosa aggiunta':N.length+' cose aggiunte')};
+Object.assign(A,{
+ spck(b){change(()=>{const x=S.sp.find(x=>x.id===b.v);x.ok=x.ok?0:1})},
+ spno(){change(()=>S.sp=[],'Lista svuotata')},
+ // Se qualcosa è spuntato vale solo quello, il resto rimane in lista. Due volte nello stesso giorno sono una spesa sola
+ spok(){const C=S.sp.filter(x=>x.ok),L=C.length?C:S.sp,r=S.sp.length-L.length;if(!L.length)return;change(()=>{const N=L.map(({n,q})=>({n,q})),o=S.spu.find(u=>u.date===today());if(o)o.L=[...o.L.filter(x=>!N.some(y=>gk(y.n)===gk(x.n))),...N];else S.spu=[{id:uid(),date:today(),L:N},...S.spu].slice(0,10);S.sp=S.sp.filter(x=>!L.includes(x))},'Spesa salvata'+(r?r===1?'. 1 cosa resta in lista':`. ${r} cose restano in lista`:''));scrollTo(0,0)},
+ spri(b){const x=S.spu.find(u=>u.id===b.v)?.L[b.i];if(x)change(()=>spAgg([x]))},
+ sptut(b){const u=S.spu.find(u=>u.id===b.v);if(u)spTut(u.L)},spo(b){spo=spo===b.v?null:b.v;draw()},
+ spdel(b){change(()=>S.spu=S.spu.filter(u=>u.id!==b.v),'Spesa eliminata')},
+ sppick(b){const i=Math.max(spq.lastIndexOf(','),spq.lastIndexOf(';'));spq=(i<0?'':spq.slice(0,i+1)+' ')+b.v;spAdd()},
+ spdie(){const L=spDie();if(!L.length)return toast('I cibi della dieta sono già tutti in lista');foglio('Prendi dalla dieta',`<p>Quello che serve per una settimana del tuo piano. Togli la spunta a quello che hai già in casa.</p><fieldset class="pk" id="spdl"><legend>Cibi della settimana</legend>${L.map(x=>`<label><input type="checkbox" checked data-n="${esc(x.n)}" data-q="${esc(x.q)}"><span>${esc(x.n)}${x.q?` <span class="dim">${esc(x.q)}</span>`:''}</span></label>`).join('')}</fieldset><p id="err" role="alert"></p>${btn('spdok','Aggiungi alla lista','ok','type="button"')}`)},
+ spdok(){const L=[...$('spdl').querySelectorAll(':checked')].map(e=>({n:e.dataset.n,q:e.dataset.q}));if(!L.length)return $('err').textContent='Scegli almeno una cosa.';close();spTut(L)}});
+$('main').addEventListener('input',e=>{if(e.target.id==='spi'){spq=e.target.value;$('sg-sp').innerHTML=spSug()}});
+document.addEventListener('submit',e=>{if(e.target.id==='spf'){e.preventDefault();e.stopPropagation();spAdd()}},true);
 const auto=()=>{const n=runRec();recMsg.push(...n);if(n.length)draw()};
 // Se cambia il giorno mentre l'app è aperta, quello che era su oggi (o sul mese in corso) segue il giorno nuovo
 let oggi=today();
