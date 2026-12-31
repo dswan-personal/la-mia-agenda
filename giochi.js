@@ -1897,7 +1897,7 @@ const css=document.createElement('style');css.textContent=`
 #gio[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #gio>*{padding-inline:max(20px,env(safe-area-inset-left,0px),calc(50% - 280px)) max(20px,env(safe-area-inset-right,0px),calc(50% - 280px))}
 #gio .gt{background:var(--top);color:#fff;padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:6px;display:flex;align-items:center;gap:12px}
-#gio .gt span{flex:1;font-weight:600;font-size:17px}#gio .gt button{color:#fff;font-weight:600;padding-inline:4px}#gio .gt :focus-visible{outline-color:#fff}
+#gio .gt span{flex:1;font-weight:600;font-size:17px}#gio .gt button{color:#fff;font-weight:600;padding-inline:8px;margin-right:-4px;min-width:48px}#gio .gt :focus-visible{outline-color:#fff}
 #gio .gc{overflow-y:auto;overscroll-behavior:contain;padding-block:20px;display:flex;flex-direction:column;gap:14px}
 #gio .gc>*{flex:none}#gio .gc.m::before,#gio .gc.m::after{content:"";flex:1 1 0}#gio .gc.m::before{order:-2}
 #gio .gf{padding-block:8px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:8px}#gio .gf:empty{padding-top:0}
