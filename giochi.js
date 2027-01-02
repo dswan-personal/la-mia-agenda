@@ -1904,7 +1904,7 @@ const css=document.createElement('style');css.textContent=`
 #gio h2{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere;outline:0}#gio h3{font-size:17px;font-weight:600;margin-top:10px}
 #gio .big{font-size:26px;line-height:1.3;font-weight:500;overflow-wrap:anywhere}
 #gio .ok,#gio .gsec{min-height:52px;width:100%;text-align:center;border-radius:10px;padding:10px 16px;font-weight:600}#gio .gsec{color:var(--acc);background:var(--tint)}#gio .gsec:disabled{color:var(--dim);opacity:.6}#gio .ok:disabled{background:var(--line);color:var(--dim);opacity:1}
-#gio.pas,#gio.pas .gt{background:var(--top)}#gio.pas .gc,#gio.pas .gc .dim{color:#fff}#gio.pas .gc .dim{color:var(--on2)}#gio.pas .gf .ok{background:#fff;color:#123f4a}#gio.pas .gf .ok:disabled{background:#ffffff1f;color:#b5ced3}#gio.pas h2{font-size:40px}
+#gio.pas,#gio.pas .gt{background:var(--top)}#gio.pas .gc,#gio.pas .gc .dim{color:#fff}#gio.pas .gc .dim{color:var(--on2)}#gio.pas .gf .ok{background:#fff;color:var(--top)}#gio.pas .gf .ok:disabled{background:#ffffff1f;color:#b5ced3}#gio.pas h2{font-size:40px}
 #gio.bum,#gio.bum .gt{background:#a93219}#gio.bum .gc,#gio.bum .gc .dim{color:#fff}#gio.bum h2{font-size:64px}#gio.bum .gf .ok{background:#fff;color:#7d2310}
 #gio .gn{display:flex;flex-wrap:wrap;gap:8px}#gio .gn button{padding:8px 16px;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);max-width:100%;overflow-wrap:anywhere}
 #gio .gn [aria-pressed=true]{background:var(--acc);color:var(--onacc);box-shadow:none;font-weight:600}
@@ -1920,7 +1920,7 @@ section+#gio-pagina{margin-top:12px}
 #gio .gq{background:var(--card);border-radius:14px;padding:24px 18px}#gio .seg{background:var(--card);margin:0}#gio .seg [aria-pressed=true]{background:var(--acc);color:var(--onacc)}
 #gio .cs{flex:1 1 auto;min-height:280px;position:relative;overflow:hidden;border-radius:18px;background:#fff;color:#152023}
 #gio .cp{position:absolute;inset:auto 0 0;height:66%;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px 20px;text-align:center}#gio .cp b{font-size:32px;line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere}#gio .cp span{color:#5a686b}
-#gio .cv{position:absolute;inset:0;width:100%;border-radius:18px;background:#1d6376;color:#fff;padding:24px 20px;display:flex;flex-direction:column;gap:4px;touch-action:none;-webkit-touch-callout:none;cursor:grab;transition:transform .18s ease-out;opacity:1;outline-offset:-6px;will-change:transform}#gio .cv.su{transition:none;cursor:grabbing}#gio .cv:focus-visible{outline-color:#fff}
+#gio .cv{position:absolute;inset:0;width:100%;border-radius:18px;background:var(--cv,#1d6376);color:#fff;padding:24px 20px;display:flex;flex-direction:column;gap:4px;touch-action:none;-webkit-touch-callout:none;cursor:grab;transition:transform .18s ease-out;opacity:1;outline-offset:-6px;will-change:transform}#gio .cv.su{transition:none;cursor:grabbing}#gio .cv:focus-visible{outline-color:#fff}
 #gio .cd{color:#d5e6ea}#gio .cg{margin-top:auto;display:grid;justify-items:center;gap:6px;text-align:center}#gio .cg svg{width:32px;height:32px;color:#fff}
 #gio .tm{font-size:56px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
 #gio details summary{padding:0}#gio details p{padding-block:4px}`;

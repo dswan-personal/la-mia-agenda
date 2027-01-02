@@ -18,7 +18,7 @@ const Nativo=globalThis.Nativo={ios,
   if(vuota&&L[0]){for(const k in L[0].k)localStorage.setItem(k,L[0].k[k]);location.reload();return true}
   pronto=true;if(!vuota)scrivi();Nativo.promemoria();return false},
  // Manda un file fuori dall'app con il pannello Condividi. Vero se è partito, falso se si annulla
- async condividi(nome,testo){const r=await P.Filesystem.writeFile({path:nome,directory:'CACHE',encoding:'utf8',data:testo});
+ async condividi(nome,testo,b64){const r=await P.Filesystem.writeFile({path:nome,directory:'CACHE',...(b64?{}:{encoding:'utf8'}),data:testo});
   try{await P.Share.share({title:nome,files:[r.uri]});return true}catch(e){if(/cancel|abort/i.test(e?.message||''))return false;throw e}},
  // Promemoria: l'agenda dice quali (elenco), qui si tolgono i vecchi e si mettono i nuovi
  elenco:()=>[],
