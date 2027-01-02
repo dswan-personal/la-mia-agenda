@@ -9,6 +9,11 @@ const FILE = [
   './',
   'giochi.js',
   'macchine.js',
+  'nativo.js',
+  'en/index.html',
+  'en/giochi.js',
+  'en/macchine.js',
+  'en/nativo.js',
   'manifest.webmanifest',
   'icone/icona-180.png',
   'icone/icona-192.png',
@@ -37,7 +42,8 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
-    const salvato = await c.match(r.mode === 'navigate' ? './' : r, { ignoreSearch: true });
+    const pagina = /\/en\/(index\.html)?$/.test(new URL(r.url).pathname) ? 'en/index.html' : './';
+    const salvato = await c.match(r.mode === 'navigate' ? pagina : r, { ignoreSearch: true });
     return salvato || fetch(r);
   })());
 });
